@@ -656,11 +656,13 @@ How to move code over:
 
 # License
 
-KSwatch is a fork of Color-Picker-KMP by Mohammed Alaa and keeps its copyright notice and its Apache 2.0 license. See
+KSwatch is a fork of Color-Picker-KMP by Mohammed Alaa. The original code keeps its copyright notice; the changes and
+new code since the fork are copyright Mohammad Ihraiz. Both are released under the Apache 2.0 license. See
 [LICENSE](LICENSE) for the full text.
 
 ```
 Copyright 2024 Mohammed Alaa
+Copyright 2026 Mohammad Ihraiz
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
