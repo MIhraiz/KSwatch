@@ -1,0 +1,198 @@
+public final class io/github/mihraiz/kswatch/CircleColorPickerStyle : io/github/mihraiz/kswatch/ColorPickerStyle {
+	public static final field $stable I
+	public final fun copy-kbKKJSQ (FJLio/github/mihraiz/kswatch/SlideBarStyle;Lio/github/mihraiz/kswatch/SwatchRowStyle;Landroidx/compose/ui/text/TextStyle;)Lio/github/mihraiz/kswatch/CircleColorPickerStyle;
+	public static synthetic fun copy-kbKKJSQ$default (Lio/github/mihraiz/kswatch/CircleColorPickerStyle;FJLio/github/mihraiz/kswatch/SlideBarStyle;Lio/github/mihraiz/kswatch/SwatchRowStyle;Landroidx/compose/ui/text/TextStyle;ILjava/lang/Object;)Lio/github/mihraiz/kswatch/CircleColorPickerStyle;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getHexTextStyle ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getPickerSize-D9Ej5fM ()F
+	public final fun getSelectorColor-0d7_KjU ()J
+	public final fun getSlideBar ()Lio/github/mihraiz/kswatch/SlideBarStyle;
+	public fun getSwatchRow ()Lio/github/mihraiz/kswatch/SwatchRowStyle;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/mihraiz/kswatch/ClassicColorPickerStyle : io/github/mihraiz/kswatch/ColorPickerStyle {
+	public static final field $stable I
+	public final fun copy-Dt02yhY (FLandroidx/compose/ui/graphics/Shape;JLio/github/mihraiz/kswatch/SlideBarStyle;Lio/github/mihraiz/kswatch/SwatchRowStyle;Landroidx/compose/ui/text/TextStyle;)Lio/github/mihraiz/kswatch/ClassicColorPickerStyle;
+	public static synthetic fun copy-Dt02yhY$default (Lio/github/mihraiz/kswatch/ClassicColorPickerStyle;FLandroidx/compose/ui/graphics/Shape;JLio/github/mihraiz/kswatch/SlideBarStyle;Lio/github/mihraiz/kswatch/SwatchRowStyle;Landroidx/compose/ui/text/TextStyle;ILjava/lang/Object;)Lio/github/mihraiz/kswatch/ClassicColorPickerStyle;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getHexTextStyle ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getPickerShape ()Landroidx/compose/ui/graphics/Shape;
+	public final fun getPickerSize-D9Ej5fM ()F
+	public final fun getSelectorColor-0d7_KjU ()J
+	public final fun getSlideBar ()Lio/github/mihraiz/kswatch/SlideBarStyle;
+	public fun getSwatchRow ()Lio/github/mihraiz/kswatch/SwatchRowStyle;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/mihraiz/kswatch/ColorPickerBottomSheetKt {
+	public static final fun ColorPickerBottomSheet-3f6hBDE (ZLkotlin/jvm/functions/Function0;Landroidx/compose/material3/SheetState;Landroidx/compose/ui/Modifier;JLandroidx/compose/ui/graphics/Shape;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ColorPickerBottomSheet-fWhpE4E (ZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;JLandroidx/compose/ui/graphics/Shape;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/mihraiz/kswatch/ColorPickerDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/mihraiz/kswatch/ColorPickerDefaults;
+	public final fun circleStyle-ZHrjRmQ (FJLio/github/mihraiz/kswatch/SlideBarStyle;Lio/github/mihraiz/kswatch/SwatchRowStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/runtime/Composer;II)Lio/github/mihraiz/kswatch/CircleColorPickerStyle;
+	public final fun classicStyle-W3rPeGo (FLandroidx/compose/ui/graphics/Shape;JLio/github/mihraiz/kswatch/SlideBarStyle;Lio/github/mihraiz/kswatch/SwatchRowStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/runtime/Composer;II)Lio/github/mihraiz/kswatch/ClassicColorPickerStyle;
+	public final fun labels (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Lio/github/mihraiz/kswatch/ColorPickerLabels;
+	public static synthetic fun labels$default (Lio/github/mihraiz/kswatch/ColorPickerDefaults;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/mihraiz/kswatch/ColorPickerLabels;
+	public final fun ringStyle-ejtq2NI (FFFJLio/github/mihraiz/kswatch/SlideBarStyle;Lio/github/mihraiz/kswatch/SwatchRowStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/runtime/Composer;II)Lio/github/mihraiz/kswatch/RingColorPickerStyle;
+	public final fun simpleRingStyle-pBklqvs (FFLio/github/mihraiz/kswatch/SwatchRowStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/runtime/Composer;II)Lio/github/mihraiz/kswatch/SimpleRingColorPickerStyle;
+	public final fun slideBarStyle-zkCF3QU (JFFLandroidx/compose/ui/graphics/Shape;JFLandroidx/compose/runtime/Composer;II)Lio/github/mihraiz/kswatch/SlideBarStyle;
+	public final fun swatchRowStyle-sR2cIXY (FLandroidx/compose/ui/graphics/Shape;FJFLandroidx/compose/ui/text/TextStyle;Landroidx/compose/runtime/Composer;II)Lio/github/mihraiz/kswatch/SwatchRowStyle;
+}
+
+public final class io/github/mihraiz/kswatch/ColorPickerDialogKt {
+	public static final fun ColorPickerDialog-3f6hBDE (ZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/window/DialogProperties;JLandroidx/compose/ui/graphics/Shape;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/mihraiz/kswatch/ColorPickerLabels {
+	public static final field $stable I
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Lio/github/mihraiz/kswatch/ColorPickerLabels;
+	public static synthetic fun copy$default (Lio/github/mihraiz/kswatch/ColorPickerLabels;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/mihraiz/kswatch/ColorPickerLabels;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlpha ()Ljava/lang/String;
+	public final fun getBrightness ()Ljava/lang/String;
+	public final fun getColorArea ()Ljava/lang/String;
+	public final fun getDecrease ()Lkotlin/jvm/functions/Function1;
+	public final fun getDescribeColor ()Lkotlin/jvm/functions/Function1;
+	public final fun getHue ()Ljava/lang/String;
+	public final fun getIncrease ()Lkotlin/jvm/functions/Function1;
+	public final fun getSaturation ()Ljava/lang/String;
+	public final fun getSelectedColor ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/mihraiz/kswatch/ColorPickerState {
+	public static final field $stable I
+	public static final field Companion Lio/github/mihraiz/kswatch/ColorPickerState$Companion;
+	public synthetic fun <init> (JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getColor-0d7_KjU ()J
+	public final fun setColor-8_81llA (J)V
+}
+
+public final class io/github/mihraiz/kswatch/ColorPickerState$Companion {
+	public final fun getSaver ()Landroidx/compose/runtime/saveable/Saver;
+}
+
+public final class io/github/mihraiz/kswatch/ColorPickerStateKt {
+	public static final fun rememberColorPickerState-Iv8Zu3U (JLandroidx/compose/runtime/Composer;II)Lio/github/mihraiz/kswatch/ColorPickerState;
+}
+
+public abstract interface class io/github/mihraiz/kswatch/ColorPickerStyle {
+	public abstract fun getHexTextStyle ()Landroidx/compose/ui/text/TextStyle;
+	public abstract fun getSwatchRow ()Lio/github/mihraiz/kswatch/SwatchRowStyle;
+}
+
+public final class io/github/mihraiz/kswatch/InMemoryRecentColorsStore : io/github/mihraiz/kswatch/RecentColorsStore {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/mihraiz/kswatch/InMemoryRecentColorsStore;
+	public fun load (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun save (Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/mihraiz/kswatch/RecentColorsState {
+	public static final field $stable I
+	public final fun add-8_81llA (J)V
+	public final fun clear ()V
+	public final fun getColors ()Ljava/util/List;
+}
+
+public final class io/github/mihraiz/kswatch/RecentColorsStateKt {
+	public static final fun rememberRecentColorsState (ILio/github/mihraiz/kswatch/RecentColorsStore;Landroidx/compose/runtime/Composer;II)Lio/github/mihraiz/kswatch/RecentColorsState;
+}
+
+public abstract interface class io/github/mihraiz/kswatch/RecentColorsStore {
+	public abstract fun load (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun save (Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/mihraiz/kswatch/RingColorPickerStyle : io/github/mihraiz/kswatch/ColorPickerStyle {
+	public static final field $stable I
+	public final fun copy-n4zf8ZQ (FFFJLio/github/mihraiz/kswatch/SlideBarStyle;Lio/github/mihraiz/kswatch/SwatchRowStyle;Landroidx/compose/ui/text/TextStyle;)Lio/github/mihraiz/kswatch/RingColorPickerStyle;
+	public static synthetic fun copy-n4zf8ZQ$default (Lio/github/mihraiz/kswatch/RingColorPickerStyle;FFFJLio/github/mihraiz/kswatch/SlideBarStyle;Lio/github/mihraiz/kswatch/SwatchRowStyle;Landroidx/compose/ui/text/TextStyle;ILjava/lang/Object;)Lio/github/mihraiz/kswatch/RingColorPickerStyle;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getHexTextStyle ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getPickerSize-D9Ej5fM ()F
+	public final fun getPreviewRadius-D9Ej5fM ()F
+	public final fun getRingWidth-D9Ej5fM ()F
+	public final fun getSelectorColor-0d7_KjU ()J
+	public final fun getSlideBar ()Lio/github/mihraiz/kswatch/SlideBarStyle;
+	public fun getSwatchRow ()Lio/github/mihraiz/kswatch/SwatchRowStyle;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/mihraiz/kswatch/SimpleRingColorPickerStyle : io/github/mihraiz/kswatch/ColorPickerStyle {
+	public static final field $stable I
+	public final fun copy-i1RSzL4 (FFLio/github/mihraiz/kswatch/SwatchRowStyle;Landroidx/compose/ui/text/TextStyle;)Lio/github/mihraiz/kswatch/SimpleRingColorPickerStyle;
+	public static synthetic fun copy-i1RSzL4$default (Lio/github/mihraiz/kswatch/SimpleRingColorPickerStyle;FFLio/github/mihraiz/kswatch/SwatchRowStyle;Landroidx/compose/ui/text/TextStyle;ILjava/lang/Object;)Lio/github/mihraiz/kswatch/SimpleRingColorPickerStyle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColorWidth-D9Ej5fM ()F
+	public fun getHexTextStyle ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getPickerSize-D9Ej5fM ()F
+	public fun getSwatchRow ()Lio/github/mihraiz/kswatch/SwatchRowStyle;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/mihraiz/kswatch/SlideBarStyle {
+	public static final field $stable I
+	public final fun copy-BOok0nQ (JFFLandroidx/compose/ui/graphics/Shape;JF)Lio/github/mihraiz/kswatch/SlideBarStyle;
+	public static synthetic fun copy-BOok0nQ$default (Lio/github/mihraiz/kswatch/SlideBarStyle;JFFLandroidx/compose/ui/graphics/Shape;JFILjava/lang/Object;)Lio/github/mihraiz/kswatch/SlideBarStyle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBorderColor-0d7_KjU ()J
+	public final fun getBorderWidth-D9Ej5fM ()F
+	public final fun getHeight-D9Ej5fM ()F
+	public final fun getShape ()Landroidx/compose/ui/graphics/Shape;
+	public final fun getThumbColor-0d7_KjU ()J
+	public final fun getThumbRadius-D9Ej5fM ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/mihraiz/kswatch/SwatchRowStyle {
+	public static final field $stable I
+	public final fun copy-nAr3jH8 (FLandroidx/compose/ui/graphics/Shape;FJFLandroidx/compose/ui/text/TextStyle;)Lio/github/mihraiz/kswatch/SwatchRowStyle;
+	public static synthetic fun copy-nAr3jH8$default (Lio/github/mihraiz/kswatch/SwatchRowStyle;FLandroidx/compose/ui/graphics/Shape;FJFLandroidx/compose/ui/text/TextStyle;ILjava/lang/Object;)Lio/github/mihraiz/kswatch/SwatchRowStyle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBorderColor-0d7_KjU ()J
+	public final fun getBorderWidth-D9Ej5fM ()F
+	public final fun getLabelTextStyle ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getShape ()Landroidx/compose/ui/graphics/Shape;
+	public final fun getSize-D9Ej5fM ()F
+	public final fun getSpacing-D9Ej5fM ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/mihraiz/kswatch/ext/ColorExtKt {
+	public static final fun toHex-ek8zF_U (JZZ)Ljava/lang/String;
+	public static synthetic fun toHex-ek8zF_U$default (JZZILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class io/github/mihraiz/kswatch/ext/ModifierExtKt {
+	public static final fun transparentBackground (Landroidx/compose/ui/Modifier;I)Landroidx/compose/ui/Modifier;
+	public static synthetic fun transparentBackground$default (Landroidx/compose/ui/Modifier;IILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class io/github/mihraiz/kswatch/pickers/CircleColorPickerKt {
+	public static final fun CircleColorPicker (Landroidx/compose/ui/Modifier;Lio/github/mihraiz/kswatch/ColorPickerState;ZZZLio/github/mihraiz/kswatch/CircleColorPickerStyle;Lio/github/mihraiz/kswatch/ColorPickerLabels;Ljava/util/List;Ljava/lang/String;Lio/github/mihraiz/kswatch/RecentColorsState;Ljava/lang/String;ZLjava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class io/github/mihraiz/kswatch/pickers/ClassicColorPickerKt {
+	public static final fun ClassicColorPicker (Landroidx/compose/ui/Modifier;Lio/github/mihraiz/kswatch/ColorPickerState;ZLio/github/mihraiz/kswatch/ClassicColorPickerStyle;Lio/github/mihraiz/kswatch/ColorPickerLabels;Ljava/util/List;Ljava/lang/String;Lio/github/mihraiz/kswatch/RecentColorsState;Ljava/lang/String;ZLjava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class io/github/mihraiz/kswatch/pickers/RingColorPickerKt {
+	public static final fun RingColorPicker (Landroidx/compose/ui/Modifier;Lio/github/mihraiz/kswatch/ColorPickerState;ZZZZLio/github/mihraiz/kswatch/RingColorPickerStyle;Lio/github/mihraiz/kswatch/ColorPickerLabels;Ljava/util/List;Ljava/lang/String;Lio/github/mihraiz/kswatch/RecentColorsState;Ljava/lang/String;ZLjava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class io/github/mihraiz/kswatch/pickers/SimpleRingColorPickerKt {
+	public static final fun SimpleRingColorPicker (Landroidx/compose/ui/Modifier;Lio/github/mihraiz/kswatch/ColorPickerState;IILio/github/mihraiz/kswatch/SimpleRingColorPickerStyle;Lio/github/mihraiz/kswatch/ColorPickerLabels;Ljava/util/List;Ljava/lang/String;Lio/github/mihraiz/kswatch/RecentColorsState;Ljava/lang/String;ZLjava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;III)V
+}
+

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="splash_background">#FFFFFF</color>
+
+    <style name="Theme.KSwatchSample" parent="@android:style/Theme.Material.NoActionBar" />
+
+    <!-- The launcher foreground keeps the symbol inside the inner two thirds, which matches the splash icon safe zone. -->
+    <style name="Theme.KSwatchSample.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.KSwatchSample</item>
+    </style>
+</resources>

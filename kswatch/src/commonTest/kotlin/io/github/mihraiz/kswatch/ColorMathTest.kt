@@ -1,6 +1,7 @@
 package io.github.mihraiz.kswatch
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.colorspace.ColorSpaces
 import io.github.mihraiz.kswatch.ext.blue
 import io.github.mihraiz.kswatch.ext.toHsv
 import io.github.mihraiz.kswatch.ext.green
@@ -42,6 +43,23 @@ class ColorMathTest {
     }
 
     @Test
+    fun toHsvIgnoresTheColorSpace() {
+        val tolerance = 2f / 255f
+        for (color in samples) {
+            val expected = color.toHsv()
+            for (space in listOf(ColorSpaces.DisplayP3, ColorSpaces.Oklab)) {
+                val actual = color.convert(space).toHsv()
+                val hueDiff = abs(expected.hue - actual.hue).let { minOf(it, 360f - it) }
+                assertTrue(
+                    hueDiff <= tolerance * 360f && abs(expected.saturation - actual.saturation) <= tolerance &&
+                        abs(expected.value - actual.value) <= tolerance,
+                    "#${color.toHex()} in ${space.name}: $expected vs $actual",
+                )
+            }
+        }
+    }
+
+    @Test
     fun hueToRgbMatchesHsvHue() {
         for (i in 0..99) {
             val progress = i / 100.0
@@ -71,5 +89,7 @@ class ColorMathTest {
         assertEquals("ffff0000", Color(0xffff0000).toHex())
         assertEquals("#ff00ff00", Color(0xff00ff00).toHex(hexPrefix = true))
         assertEquals("0000ff", Color(0xff0000ff).toHex(includeAlpha = false))
+        assertEquals("80ff8000", Color(0x80ff8000).toHex())
+        assertEquals("ff010203", Color(0xff010203).toHex())
     }
 }

@@ -1,240 +1,200 @@
 package io.github.mihraiz.kswatch.pickers
 
-
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RadialGradientShader
-import androidx.compose.ui.graphics.ShaderBrush
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import io.github.mihraiz.kswatch.data.ColorRange
+import io.github.mihraiz.kswatch.CircleColorPickerStyle
+import io.github.mihraiz.kswatch.ColorPickerDefaults
+import io.github.mihraiz.kswatch.ColorPickerLabels
+import io.github.mihraiz.kswatch.ColorPickerState
+import io.github.mihraiz.kswatch.PickerChrome
+import io.github.mihraiz.kswatch.RecentColorsState
 import io.github.mihraiz.kswatch.data.Colors.gradientColors
-import io.github.mihraiz.kswatch.ext.blue
-import io.github.mihraiz.kswatch.ext.toHsv
-import io.github.mihraiz.kswatch.ext.darken
 import io.github.mihraiz.kswatch.ext.drawColorSelector
-import io.github.mihraiz.kswatch.ext.green
-import io.github.mihraiz.kswatch.ext.lighten
-import io.github.mihraiz.kswatch.ext.red
-import io.github.mihraiz.kswatch.helper.BoundedPointStrategy
-import io.github.mihraiz.kswatch.helper.ColorPickerHelper
-import io.github.mihraiz.kswatch.helper.MathHelper
-import io.github.mihraiz.kswatch.helper.MathHelper.getBoundedPointWithInRadius
-import io.github.mihraiz.kswatch.helper.MathHelper.getLength
-import kotlin.math.PI
-import kotlin.math.atan2
-import kotlin.math.cos
-import kotlin.math.roundToInt
-import kotlin.math.sin
+import io.github.mihraiz.kswatch.helper.Axis
+import io.github.mihraiz.kswatch.helper.CircleCoords
+import io.github.mihraiz.kswatch.helper.ContinuousBigStep
+import io.github.mihraiz.kswatch.helper.ContinuousStep
+import io.github.mihraiz.kswatch.helper.HueBigStep
+import io.github.mihraiz.kswatch.helper.HueStep
+import io.github.mihraiz.kswatch.helper.LocalRecompositionProbe
+import io.github.mihraiz.kswatch.helper.PickerModel
+import io.github.mihraiz.kswatch.helper.PickerTestTags
+import io.github.mihraiz.kswatch.helper.angleProgress
+import io.github.mihraiz.kswatch.helper.circleCoordsOf
+import io.github.mihraiz.kswatch.helper.pickGestures
+import io.github.mihraiz.kswatch.helper.pickerArea
+import io.github.mihraiz.kswatch.helper.pointOnCircle
+import io.github.mihraiz.kswatch.helper.toColor
+import io.github.mihraiz.kswatch.helper.wheelColor
+import io.github.mihraiz.kswatch.rememberColorPickerState
 
-@ExperimentalComposeUiApi
+/**
+ * Color picker with a hue/saturation wheel, an optional brightness bar and an
+ * optional alpha bar. [state] is the source of truth: the picker follows
+ * external writes to [ColorPickerState.color] by repositioning its selector
+ * and thumbs.
+ *
+ * @param state Holds the current color, see [rememberColorPickerState].
+ * @param showBrightnessBar Sets the visibility of the brightness bar.
+ * @param showAlphaBar Sets the visibility of the alpha bar.
+ * @param lightCenter Changes the center of the wheel to white (true) or black (false).
+ * @param style Appearance of the picker, see [ColorPickerDefaults.circleStyle].
+ * @param labels Text for accessibility services, see [ColorPickerDefaults.labels].
+ * @param palette Recommended colors shown as tappable swatches. Hidden when empty.
+ * @param paletteLabel Label above the palette row. Empty string hides the label.
+ * @param recentColorsState Recently used colors. Row hidden when null.
+ * @param recentColorsLabel Label above the recents row. Empty string hides the label.
+ * @param showPreview Sets the visibility of the swatch and hex readout.
+ * @param confirmLabel Text of the confirm button.
+ * @param onConfirm When set, a confirm button is shown and runs with the picked color.
+ * @param onColorChanged Runs on every color change made through the picker.
+ * @param onColorChangeFinished Runs when a drag or tap on the picker, a bar or a swatch ends.
+ */
 @Composable
-internal fun CircleColorPicker(
+public fun CircleColorPicker(
     modifier: Modifier = Modifier,
-    showAlphaBar: Boolean,
-    showBrightnessBar: Boolean,
-    lightCenter: Boolean,
-    initialColor: Color = Color.Red,
-    onPickedColor: (Color) -> Unit
+    state: ColorPickerState = rememberColorPickerState(),
+    showBrightnessBar: Boolean = true,
+    showAlphaBar: Boolean = true,
+    lightCenter: Boolean = true,
+    style: CircleColorPickerStyle = ColorPickerDefaults.circleStyle(),
+    labels: ColorPickerLabels = ColorPickerDefaults.labels(),
+    palette: List<Color> = emptyList(),
+    paletteLabel: String = "Colors",
+    recentColorsState: RecentColorsState? = null,
+    recentColorsLabel: String = "Recent",
+    showPreview: Boolean = true,
+    confirmLabel: String = "Select",
+    onConfirm: ((Color) -> Unit)? = null,
+    onColorChanged: ((Color) -> Unit)? = null,
+    onColorChangeFinished: (() -> Unit)? = null,
 ) {
-    var radius by remember {
-        mutableStateOf(0f)
-    }
-    var pickerLocation by remember {
-        mutableStateOf(Offset(radius, radius))
-    }
+    val probe = LocalRecompositionProbe.current
+    probe?.invoke("picker")
+    val model = remember(lightCenter) { PickerModel<CircleCoords>() }
 
-    var pickerColor by remember { mutableStateOf(initialColor) }
-    var brightness by remember { mutableStateOf(1f) }
-    var alpha by remember { mutableStateOf(initialColor.alpha) }
+    fun coords(): CircleCoords = model.resolve(state.color) { circleCoordsOf(it, lightCenter) }
 
-
-    LaunchedEffect(initialColor) {
-            val hsv = initialColor.toHsv()
-            val angle = MathHelper.toRadians(hsv.hue.toDouble())
-            val saturation = hsv.saturation
-            brightness = hsv.value
-
-            val x = radius + cos(angle) * saturation * radius
-            val y = radius + sin(angle) * saturation * radius
-            pickerLocation = Offset(x.toFloat(), y.toFloat())
-            pickerColor = initialColor
-    }
-    LaunchedEffect(brightness, pickerColor, alpha) {
-            onPickedColor(
-                Color(
-                    pickerColor.red().moveColorTo(!lightCenter, brightness),
-                    pickerColor.green().moveColorTo(!lightCenter, brightness),
-                    pickerColor.blue().moveColorTo(!lightCenter, brightness),
-                    (255 * alpha).roundToInt()
-                )
-            )
-    }
-
-    Column(modifier = Modifier.width(IntrinsicSize.Max)) {
-        Canvas(modifier = modifier
-            .size(200.dp)
-            .onSizeChanged {
-                radius = it.width / 2f
-            }
-            .pointerInput(Unit) {
-                detectDragGestures { change, _ ->
-                    val x = change.position.x
-                    val y = change.position.y
-                    val angle = (toDegrees(atan2(y - radius, x - radius).toDouble()) + 360) % 360
-                    val length = getLength(x, y, radius)
-                    val radiusProgress = 1 - (length / radius).coerceIn(0f, 1f)
-                    val angleProgress = angle / 360f
-                    val (rangeProgress, range) = ColorPickerHelper.calculateRangeProgress(
-                        angleProgress
-                    )
-                    pickerColor = when (range) {
-                        ColorRange.RedToYellow -> {
-                            Color(
-                                red = 255.moveColorTo(lightCenter, radiusProgress),
-                                green = (255f * rangeProgress)
-                                    .moveColorTo(lightCenter, radiusProgress)
-                                    .roundToInt(),
-                                blue = 0.moveColorTo(lightCenter, radiusProgress),
-                            )
-                        }
-
-                        ColorRange.YellowToGreen -> {
-                            Color(
-                                red = (255 * (1 - rangeProgress))
-                                    .moveColorTo(lightCenter, radiusProgress)
-                                    .roundToInt(),
-                                green = 255.moveColorTo(lightCenter, radiusProgress),
-                                blue = 0.moveColorTo(lightCenter, radiusProgress),
-                            )
-                        }
-
-                        ColorRange.GreenToCyan -> {
-                            Color(
-                                red = 0.moveColorTo(lightCenter, radiusProgress),
-                                green = 255.moveColorTo(lightCenter, radiusProgress),
-                                blue = (255 * rangeProgress)
-                                    .moveColorTo(lightCenter, radiusProgress)
-                                    .roundToInt(),
-                            )
-                        }
-
-                        ColorRange.CyanToBlue -> {
-                            Color(
-                                red = 0.moveColorTo(lightCenter, radiusProgress),
-                                green = (255 * (1 - rangeProgress))
-                                    .moveColorTo(lightCenter, radiusProgress)
-                                    .roundToInt(),
-                                blue = 255.moveColorTo(lightCenter, radiusProgress),
-                            )
-                        }
-
-                        ColorRange.BlueToPurple -> {
-                            Color(
-                                red = (255 * rangeProgress)
-                                    .moveColorTo(lightCenter, radiusProgress)
-                                    .roundToInt(),
-                                green = 0.moveColorTo(lightCenter, radiusProgress),
-                                blue = 255.moveColorTo(lightCenter, radiusProgress),
-                            )
-                        }
-
-                        ColorRange.PurpleToRed -> {
-                            Color(
-                                red = 255.moveColorTo(lightCenter, radiusProgress),
-                                green = 0.moveColorTo(lightCenter, radiusProgress),
-                                blue = (255 * (1 - rangeProgress))
-                                    .moveColorTo(lightCenter, radiusProgress)
-                                    .roundToInt(),
-                            )
-                        }
-                    }
-                    pickerLocation = getBoundedPointWithInRadius(
-                        x,
-                        y,
-                        length,
-                        radius,
-                        BoundedPointStrategy.Inside
-                    )
-                }
-            }) {
-            drawCircle(
-                Brush.sweepGradient(gradientColors)
-            )
-            drawCircle(
-                ShaderBrush(
-                    RadialGradientShader(
-                        Offset(size.width / 2f, size.height / 2f),
-                        colors = listOf(
-                            if (lightCenter) {
-                                Color.White
-                            } else {
-                                Color.Black
-                            }, Color.Transparent
-                        ),
-                        radius = size.width / 2f
-                    )
-                )
-            )
-            drawColorSelector(pickerColor, pickerLocation)
+    fun update(next: CircleCoords) {
+        val color = next.toColor(lightCenter)
+        model.commit(color, next)
+        if (color != state.color) {
+            state.color = color
+            onColorChanged?.invoke(color)
         }
+    }
+
+    val focused = remember { mutableStateOf(false) }
+    Column(modifier = modifier.width(style.pickerSize), horizontalAlignment = Alignment.CenterHorizontally) {
+        Spacer(
+            Modifier
+                .aspectRatio(1f)
+                .testTag(PickerTestTags.Canvas)
+                .pickGestures(
+                    onPick = { position, size ->
+                        if (size.width == 0 || size.height == 0) return@pickGestures
+                        val center = Offset(size.width / 2f, size.height / 2f)
+                        val radius = minOf(size.width, size.height) / 2f
+                        val length = (position - center).getDistance()
+                        update(
+                            coords().copy(
+                                hue = angleProgress(position, center),
+                                radiusProgress = 1f - (length / radius).coerceIn(0f, 1f),
+                            )
+                        )
+                    },
+                    onFinished = { onColorChangeFinished?.invoke() },
+                )
+                .pickerArea(
+                    label = labels.colorArea,
+                    stateDescription = { labels.describeColor(state.color) },
+                    horizontal = Axis(
+                        label = labels.hue,
+                        value = { coords().hue },
+                        onValue = { update(coords().copy(hue = it)) },
+                        step = HueStep,
+                        bigStep = HueBigStep,
+                        wraps = true,
+                    ),
+                    vertical = Axis(
+                        label = if (lightCenter) labels.saturation else labels.brightness,
+                        value = { 1f - coords().radiusProgress },
+                        onValue = { update(coords().copy(radiusProgress = 1f - it)) },
+                        step = ContinuousStep,
+                        bigStep = ContinuousBigStep,
+                    ),
+                    labels = labels,
+                    onFinished = { onColorChangeFinished?.invoke() },
+                    focused = focused,
+                )
+                .drawWithCache {
+                    probe?.invoke("cache:canvas")
+                    val radius = size.minDimension / 2f
+                    val middle = Offset(size.width / 2f, size.height / 2f)
+                    val sweep = Brush.sweepGradient(gradientColors, middle)
+                    val fade = Brush.radialGradient(
+                        listOf(if (lightCenter) Color.White else Color.Black, Color.Transparent),
+                        middle,
+                        radius,
+                    )
+                    onDrawBehind {
+                        val c = coords()
+                        drawCircle(sweep, radius, middle)
+                        drawCircle(fade, radius, middle)
+                        drawColorSelector(
+                            c.wheelColor(lightCenter),
+                            pointOnCircle(middle, (1f - c.radiusProgress) * radius, c.hue),
+                            style.selectorColor,
+                            focused = focused.value,
+                        )
+                    }
+                }
+        )
         if (showBrightnessBar) {
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(Modifier.height(16.dp))
             ColorSlideBar(
-                colors = listOf(
-                    if (lightCenter) {
-                        Color.Black
-                    } else {
-                        Color.White
-                    }, pickerColor
-                ),
-                initialColor = pickerColor
-            ) {
-                brightness = 1 - it
-            }
+                label = if (lightCenter) labels.brightness else labels.saturation,
+                colors = { listOf(if (lightCenter) Color.Black else Color.White, coords().wheelColor(lightCenter)) },
+                progress = { coords().bar },
+                style = style.slideBar,
+                onProgressChange = { update(coords().copy(bar = it)) },
+                onDragEnd = { onColorChangeFinished?.invoke() },
+                modifier = Modifier.testTag(PickerTestTags.BrightnessBar),
+            )
         }
         if (showAlphaBar) {
-            Spacer(modifier = Modifier.height(16.dp))
-            ColorSlideBar(colors = listOf(Color.Transparent, pickerColor),initialColor = pickerColor) {
-                alpha = it
-            }
+            Spacer(Modifier.height(16.dp))
+            ColorSlideBar(
+                label = labels.alpha,
+                colors = { listOf(Color.Transparent, coords().wheelColor(lightCenter)) },
+                progress = { coords().alpha },
+                style = style.slideBar,
+                onProgressChange = { update(coords().copy(alpha = it)) },
+                onDragEnd = { onColorChangeFinished?.invoke() },
+                modifier = Modifier.testTag(PickerTestTags.AlphaBar),
+            )
         }
-    }
-}
-
-private fun toDegrees(radians: Double) = radians * 180.0 / PI
-
-
-private fun Int.moveColorTo(toWhite: Boolean, progress: Float): Int {
-    return if (toWhite) {
-        lighten(progress)
-    } else {
-        darken(progress)
-    }
-}
-
-private fun Double.moveColorTo(toWhite: Boolean, progress: Float): Double {
-    return if (toWhite) {
-        lighten(progress)
-    } else {
-        darken(progress)
+        PickerChrome(
+            state = state, palette = palette, paletteLabel = paletteLabel,
+            recentColorsState = recentColorsState, recentColorsLabel = recentColorsLabel,
+            showPreview = showPreview, confirmLabel = confirmLabel, onConfirm = onConfirm,
+            swatchRow = style.swatchRow, hexTextStyle = style.hexTextStyle,
+            onColorChanged = onColorChanged, onColorChangeFinished = onColorChangeFinished,
+            labels = labels,
+        )
     }
 }
