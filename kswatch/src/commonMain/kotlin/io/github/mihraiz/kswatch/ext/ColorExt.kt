@@ -1,55 +1,56 @@
 package io.github.mihraiz.kswatch.ext
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.colorspace.ColorSpaces
 import androidx.compose.ui.graphics.toArgb
 import io.github.mihraiz.kswatch.data.Hsv
 
 /**
  * Returns an integer array for all color channels value.
  */
-fun Color.argb(): Array<Int> {
+internal fun Color.argb(): IntArray {
     val argb = toArgb()
     val alpha = argb shr 24 and 0xff
     val red = argb shr 16 and 0xff
     val green = argb shr 8 and 0xff
     val blue = argb and 0xff
-    return arrayOf(alpha, red, green, blue)
+    return intArrayOf(alpha, red, green, blue)
 }
 
 /**
  * Returns the red value as an integer.
  */
-fun Color.red(): Int {
+internal fun Color.red(): Int {
     return toArgb() shr 16 and 0xff
 }
 
 /**
  * Returns the green value as an integer.
  */
-fun Color.green(): Int {
+internal fun Color.green(): Int {
     return toArgb() shr 8 and 0xff
 }
 
 /**
  * Returns the blue value as an integer.
  */
-fun Color.blue(): Int {
+internal fun Color.blue(): Int {
     return toArgb() and 0xff
 }
 
 /**
  * Returns the alpha value as an integer.
  */
-fun Color.alpha(): Int {
+internal fun Color.alpha(): Int {
     return toArgb() shr 24 and 0xff
 }
 
 /**
- * Returns ARGB color as a hex string.
+ * Returns the color as a lower case hex string with two digits per channel, in the order alpha, red, green, blue.
  * @param hexPrefix Add # char before the hex number.
  * @param includeAlpha Include the alpha value within the hex string.
  */
-fun Color.toHex(hexPrefix: Boolean = false, includeAlpha: Boolean = true): String {
+public fun Color.toHex(hexPrefix: Boolean = false, includeAlpha: Boolean = true): String {
     val (alpha, red, green, blue) = argb()
     return buildString {
         if (hexPrefix) {
@@ -67,10 +68,11 @@ fun Color.toHex(hexPrefix: Boolean = false, includeAlpha: Boolean = true): Strin
 /**
  * Returns the color in the HSV model, see [Hsv].
  */
-fun Color.toHsv(): Hsv {
-    val r = red
-    val g = green
-    val b = blue
+internal fun Color.toHsv(): Hsv {
+    val srgb = convert(ColorSpaces.Srgb)
+    val r = srgb.red
+    val g = srgb.green
+    val b = srgb.blue
 
     val max = maxOf(r, g, b)
     val min = minOf(r, g, b)

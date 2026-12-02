@@ -7,7 +7,7 @@ package io.github.mihraiz.kswatch.data
  * @param saturation Purity of the color, 0 (gray) .. 1 (vivid).
  * @param value Brightness, 0 (black) .. 1 (full).
  */
-data class Hsv(
+internal data class Hsv(
     val hue: Float,
     val saturation: Float,
     val value: Float,

@@ -1,0 +1,14 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, macosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <KSwatch:kswatch-datastore>
+final class io.github.mihraiz.kswatch.datastore/DataStoreRecentColorsStore : io.github.mihraiz.kswatch/RecentColorsStore { // io.github.mihraiz.kswatch.datastore/DataStoreRecentColorsStore|null[0]
+    constructor <init>(androidx.datastore.core/DataStore<androidx.datastore.preferences.core/Preferences>, kotlin/String = ...) // io.github.mihraiz.kswatch.datastore/DataStoreRecentColorsStore.<init>|<init>(androidx.datastore.core.DataStore<androidx.datastore.preferences.core.Preferences>;kotlin.String){}[0]
+
+    final suspend fun load(): kotlin.collections/List<androidx.compose.ui.graphics/Color> // io.github.mihraiz.kswatch.datastore/DataStoreRecentColorsStore.load|load(){}[0]
+    final suspend fun save(kotlin.collections/List<androidx.compose.ui.graphics/Color>) // io.github.mihraiz.kswatch.datastore/DataStoreRecentColorsStore.save|save(kotlin.collections.List<androidx.compose.ui.graphics.Color>){}[0]
+}

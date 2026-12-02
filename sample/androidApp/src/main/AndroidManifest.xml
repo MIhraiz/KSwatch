@@ -3,11 +3,11 @@
 
     <application
         android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="KSwatch Sample"
-        android:theme="@android:style/Theme.Material.NoActionBar">
+        android:theme="@style/Theme.KSwatchSample.Starting">
         <activity
             android:name="io.github.mihraiz.kswatch.sample.AppActivity"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
             android:launchMode="singleInstance"
             android:windowSoftInputMode="adjustPan"
             android:exported="true">

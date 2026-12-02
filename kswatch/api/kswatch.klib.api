@@ -1,0 +1,232 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, macosArm64, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <KSwatch:kswatch>
+abstract interface io.github.mihraiz.kswatch/RecentColorsStore { // io.github.mihraiz.kswatch/RecentColorsStore|null[0]
+    abstract suspend fun load(): kotlin.collections/List<androidx.compose.ui.graphics/Color> // io.github.mihraiz.kswatch/RecentColorsStore.load|load(){}[0]
+    abstract suspend fun save(kotlin.collections/List<androidx.compose.ui.graphics/Color>) // io.github.mihraiz.kswatch/RecentColorsStore.save|save(kotlin.collections.List<androidx.compose.ui.graphics.Color>){}[0]
+}
+
+sealed interface io.github.mihraiz.kswatch/ColorPickerStyle { // io.github.mihraiz.kswatch/ColorPickerStyle|null[0]
+    abstract val hexTextStyle // io.github.mihraiz.kswatch/ColorPickerStyle.hexTextStyle|{}hexTextStyle[0]
+        abstract fun <get-hexTextStyle>(): androidx.compose.ui.text/TextStyle // io.github.mihraiz.kswatch/ColorPickerStyle.hexTextStyle.<get-hexTextStyle>|<get-hexTextStyle>(){}[0]
+    abstract val swatchRow // io.github.mihraiz.kswatch/ColorPickerStyle.swatchRow|{}swatchRow[0]
+        abstract fun <get-swatchRow>(): io.github.mihraiz.kswatch/SwatchRowStyle // io.github.mihraiz.kswatch/ColorPickerStyle.swatchRow.<get-swatchRow>|<get-swatchRow>(){}[0]
+}
+
+final class io.github.mihraiz.kswatch/CircleColorPickerStyle : io.github.mihraiz.kswatch/ColorPickerStyle { // io.github.mihraiz.kswatch/CircleColorPickerStyle|null[0]
+    final val hexTextStyle // io.github.mihraiz.kswatch/CircleColorPickerStyle.hexTextStyle|{}hexTextStyle[0]
+        final fun <get-hexTextStyle>(): androidx.compose.ui.text/TextStyle // io.github.mihraiz.kswatch/CircleColorPickerStyle.hexTextStyle.<get-hexTextStyle>|<get-hexTextStyle>(){}[0]
+    final val pickerSize // io.github.mihraiz.kswatch/CircleColorPickerStyle.pickerSize|{}pickerSize[0]
+        final fun <get-pickerSize>(): androidx.compose.ui.unit/Dp // io.github.mihraiz.kswatch/CircleColorPickerStyle.pickerSize.<get-pickerSize>|<get-pickerSize>(){}[0]
+    final val selectorColor // io.github.mihraiz.kswatch/CircleColorPickerStyle.selectorColor|{}selectorColor[0]
+        final fun <get-selectorColor>(): androidx.compose.ui.graphics/Color // io.github.mihraiz.kswatch/CircleColorPickerStyle.selectorColor.<get-selectorColor>|<get-selectorColor>(){}[0]
+    final val slideBar // io.github.mihraiz.kswatch/CircleColorPickerStyle.slideBar|{}slideBar[0]
+        final fun <get-slideBar>(): io.github.mihraiz.kswatch/SlideBarStyle // io.github.mihraiz.kswatch/CircleColorPickerStyle.slideBar.<get-slideBar>|<get-slideBar>(){}[0]
+    final val swatchRow // io.github.mihraiz.kswatch/CircleColorPickerStyle.swatchRow|{}swatchRow[0]
+        final fun <get-swatchRow>(): io.github.mihraiz.kswatch/SwatchRowStyle // io.github.mihraiz.kswatch/CircleColorPickerStyle.swatchRow.<get-swatchRow>|<get-swatchRow>(){}[0]
+
+    final fun copy(androidx.compose.ui.unit/Dp = ..., androidx.compose.ui.graphics/Color = ..., io.github.mihraiz.kswatch/SlideBarStyle = ..., io.github.mihraiz.kswatch/SwatchRowStyle = ..., androidx.compose.ui.text/TextStyle = ...): io.github.mihraiz.kswatch/CircleColorPickerStyle // io.github.mihraiz.kswatch/CircleColorPickerStyle.copy|copy(androidx.compose.ui.unit.Dp;androidx.compose.ui.graphics.Color;io.github.mihraiz.kswatch.SlideBarStyle;io.github.mihraiz.kswatch.SwatchRowStyle;androidx.compose.ui.text.TextStyle){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.mihraiz.kswatch/CircleColorPickerStyle.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.mihraiz.kswatch/CircleColorPickerStyle.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.mihraiz.kswatch/CircleColorPickerStyle.toString|toString(){}[0]
+}
+
+final class io.github.mihraiz.kswatch/ClassicColorPickerStyle : io.github.mihraiz.kswatch/ColorPickerStyle { // io.github.mihraiz.kswatch/ClassicColorPickerStyle|null[0]
+    final val hexTextStyle // io.github.mihraiz.kswatch/ClassicColorPickerStyle.hexTextStyle|{}hexTextStyle[0]
+        final fun <get-hexTextStyle>(): androidx.compose.ui.text/TextStyle // io.github.mihraiz.kswatch/ClassicColorPickerStyle.hexTextStyle.<get-hexTextStyle>|<get-hexTextStyle>(){}[0]
+    final val pickerShape // io.github.mihraiz.kswatch/ClassicColorPickerStyle.pickerShape|{}pickerShape[0]
+        final fun <get-pickerShape>(): androidx.compose.ui.graphics/Shape // io.github.mihraiz.kswatch/ClassicColorPickerStyle.pickerShape.<get-pickerShape>|<get-pickerShape>(){}[0]
+    final val pickerSize // io.github.mihraiz.kswatch/ClassicColorPickerStyle.pickerSize|{}pickerSize[0]
+        final fun <get-pickerSize>(): androidx.compose.ui.unit/Dp // io.github.mihraiz.kswatch/ClassicColorPickerStyle.pickerSize.<get-pickerSize>|<get-pickerSize>(){}[0]
+    final val selectorColor // io.github.mihraiz.kswatch/ClassicColorPickerStyle.selectorColor|{}selectorColor[0]
+        final fun <get-selectorColor>(): androidx.compose.ui.graphics/Color // io.github.mihraiz.kswatch/ClassicColorPickerStyle.selectorColor.<get-selectorColor>|<get-selectorColor>(){}[0]
+    final val slideBar // io.github.mihraiz.kswatch/ClassicColorPickerStyle.slideBar|{}slideBar[0]
+        final fun <get-slideBar>(): io.github.mihraiz.kswatch/SlideBarStyle // io.github.mihraiz.kswatch/ClassicColorPickerStyle.slideBar.<get-slideBar>|<get-slideBar>(){}[0]
+    final val swatchRow // io.github.mihraiz.kswatch/ClassicColorPickerStyle.swatchRow|{}swatchRow[0]
+        final fun <get-swatchRow>(): io.github.mihraiz.kswatch/SwatchRowStyle // io.github.mihraiz.kswatch/ClassicColorPickerStyle.swatchRow.<get-swatchRow>|<get-swatchRow>(){}[0]
+
+    final fun copy(androidx.compose.ui.unit/Dp = ..., androidx.compose.ui.graphics/Shape = ..., androidx.compose.ui.graphics/Color = ..., io.github.mihraiz.kswatch/SlideBarStyle = ..., io.github.mihraiz.kswatch/SwatchRowStyle = ..., androidx.compose.ui.text/TextStyle = ...): io.github.mihraiz.kswatch/ClassicColorPickerStyle // io.github.mihraiz.kswatch/ClassicColorPickerStyle.copy|copy(androidx.compose.ui.unit.Dp;androidx.compose.ui.graphics.Shape;androidx.compose.ui.graphics.Color;io.github.mihraiz.kswatch.SlideBarStyle;io.github.mihraiz.kswatch.SwatchRowStyle;androidx.compose.ui.text.TextStyle){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.mihraiz.kswatch/ClassicColorPickerStyle.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.mihraiz.kswatch/ClassicColorPickerStyle.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.mihraiz.kswatch/ClassicColorPickerStyle.toString|toString(){}[0]
+}
+
+final class io.github.mihraiz.kswatch/ColorPickerLabels { // io.github.mihraiz.kswatch/ColorPickerLabels|null[0]
+    final val alpha // io.github.mihraiz.kswatch/ColorPickerLabels.alpha|{}alpha[0]
+        final fun <get-alpha>(): kotlin/String // io.github.mihraiz.kswatch/ColorPickerLabels.alpha.<get-alpha>|<get-alpha>(){}[0]
+    final val brightness // io.github.mihraiz.kswatch/ColorPickerLabels.brightness|{}brightness[0]
+        final fun <get-brightness>(): kotlin/String // io.github.mihraiz.kswatch/ColorPickerLabels.brightness.<get-brightness>|<get-brightness>(){}[0]
+    final val colorArea // io.github.mihraiz.kswatch/ColorPickerLabels.colorArea|{}colorArea[0]
+        final fun <get-colorArea>(): kotlin/String // io.github.mihraiz.kswatch/ColorPickerLabels.colorArea.<get-colorArea>|<get-colorArea>(){}[0]
+    final val decrease // io.github.mihraiz.kswatch/ColorPickerLabels.decrease|{}decrease[0]
+        final fun <get-decrease>(): kotlin/Function1<kotlin/String, kotlin/String> // io.github.mihraiz.kswatch/ColorPickerLabels.decrease.<get-decrease>|<get-decrease>(){}[0]
+    final val describeColor // io.github.mihraiz.kswatch/ColorPickerLabels.describeColor|{}describeColor[0]
+        final fun <get-describeColor>(): kotlin/Function1<androidx.compose.ui.graphics/Color, kotlin/String> // io.github.mihraiz.kswatch/ColorPickerLabels.describeColor.<get-describeColor>|<get-describeColor>(){}[0]
+    final val hue // io.github.mihraiz.kswatch/ColorPickerLabels.hue|{}hue[0]
+        final fun <get-hue>(): kotlin/String // io.github.mihraiz.kswatch/ColorPickerLabels.hue.<get-hue>|<get-hue>(){}[0]
+    final val increase // io.github.mihraiz.kswatch/ColorPickerLabels.increase|{}increase[0]
+        final fun <get-increase>(): kotlin/Function1<kotlin/String, kotlin/String> // io.github.mihraiz.kswatch/ColorPickerLabels.increase.<get-increase>|<get-increase>(){}[0]
+    final val saturation // io.github.mihraiz.kswatch/ColorPickerLabels.saturation|{}saturation[0]
+        final fun <get-saturation>(): kotlin/String // io.github.mihraiz.kswatch/ColorPickerLabels.saturation.<get-saturation>|<get-saturation>(){}[0]
+    final val selectedColor // io.github.mihraiz.kswatch/ColorPickerLabels.selectedColor|{}selectedColor[0]
+        final fun <get-selectedColor>(): kotlin/String // io.github.mihraiz.kswatch/ColorPickerLabels.selectedColor.<get-selectedColor>|<get-selectedColor>(){}[0]
+
+    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/Function1<kotlin/String, kotlin/String> = ..., kotlin/Function1<kotlin/String, kotlin/String> = ..., kotlin/Function1<androidx.compose.ui.graphics/Color, kotlin/String> = ...): io.github.mihraiz.kswatch/ColorPickerLabels // io.github.mihraiz.kswatch/ColorPickerLabels.copy|copy(kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.Function1<kotlin.String,kotlin.String>;kotlin.Function1<kotlin.String,kotlin.String>;kotlin.Function1<androidx.compose.ui.graphics.Color,kotlin.String>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.mihraiz.kswatch/ColorPickerLabels.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.mihraiz.kswatch/ColorPickerLabels.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.mihraiz.kswatch/ColorPickerLabels.toString|toString(){}[0]
+}
+
+final class io.github.mihraiz.kswatch/ColorPickerState { // io.github.mihraiz.kswatch/ColorPickerState|null[0]
+    constructor <init>(androidx.compose.ui.graphics/Color) // io.github.mihraiz.kswatch/ColorPickerState.<init>|<init>(androidx.compose.ui.graphics.Color){}[0]
+
+    final var color // io.github.mihraiz.kswatch/ColorPickerState.color|{}color[0]
+        final fun <get-color>(): androidx.compose.ui.graphics/Color // io.github.mihraiz.kswatch/ColorPickerState.color.<get-color>|<get-color>(){}[0]
+        final fun <set-color>(androidx.compose.ui.graphics/Color) // io.github.mihraiz.kswatch/ColorPickerState.color.<set-color>|<set-color>(androidx.compose.ui.graphics.Color){}[0]
+
+    final object Companion { // io.github.mihraiz.kswatch/ColorPickerState.Companion|null[0]
+        final val Saver // io.github.mihraiz.kswatch/ColorPickerState.Companion.Saver|{}Saver[0]
+            final fun <get-Saver>(): androidx.compose.runtime.saveable/Saver<io.github.mihraiz.kswatch/ColorPickerState, kotlin/Long> // io.github.mihraiz.kswatch/ColorPickerState.Companion.Saver.<get-Saver>|<get-Saver>(){}[0]
+    }
+}
+
+final class io.github.mihraiz.kswatch/RecentColorsState { // io.github.mihraiz.kswatch/RecentColorsState|null[0]
+    final var colors // io.github.mihraiz.kswatch/RecentColorsState.colors|{}colors[0]
+        final fun <get-colors>(): kotlin.collections/List<androidx.compose.ui.graphics/Color> // io.github.mihraiz.kswatch/RecentColorsState.colors.<get-colors>|<get-colors>(){}[0]
+
+    final fun add(androidx.compose.ui.graphics/Color) // io.github.mihraiz.kswatch/RecentColorsState.add|add(androidx.compose.ui.graphics.Color){}[0]
+    final fun clear() // io.github.mihraiz.kswatch/RecentColorsState.clear|clear(){}[0]
+}
+
+final class io.github.mihraiz.kswatch/RingColorPickerStyle : io.github.mihraiz.kswatch/ColorPickerStyle { // io.github.mihraiz.kswatch/RingColorPickerStyle|null[0]
+    final val hexTextStyle // io.github.mihraiz.kswatch/RingColorPickerStyle.hexTextStyle|{}hexTextStyle[0]
+        final fun <get-hexTextStyle>(): androidx.compose.ui.text/TextStyle // io.github.mihraiz.kswatch/RingColorPickerStyle.hexTextStyle.<get-hexTextStyle>|<get-hexTextStyle>(){}[0]
+    final val pickerSize // io.github.mihraiz.kswatch/RingColorPickerStyle.pickerSize|{}pickerSize[0]
+        final fun <get-pickerSize>(): androidx.compose.ui.unit/Dp // io.github.mihraiz.kswatch/RingColorPickerStyle.pickerSize.<get-pickerSize>|<get-pickerSize>(){}[0]
+    final val previewRadius // io.github.mihraiz.kswatch/RingColorPickerStyle.previewRadius|{}previewRadius[0]
+        final fun <get-previewRadius>(): androidx.compose.ui.unit/Dp // io.github.mihraiz.kswatch/RingColorPickerStyle.previewRadius.<get-previewRadius>|<get-previewRadius>(){}[0]
+    final val ringWidth // io.github.mihraiz.kswatch/RingColorPickerStyle.ringWidth|{}ringWidth[0]
+        final fun <get-ringWidth>(): androidx.compose.ui.unit/Dp // io.github.mihraiz.kswatch/RingColorPickerStyle.ringWidth.<get-ringWidth>|<get-ringWidth>(){}[0]
+    final val selectorColor // io.github.mihraiz.kswatch/RingColorPickerStyle.selectorColor|{}selectorColor[0]
+        final fun <get-selectorColor>(): androidx.compose.ui.graphics/Color // io.github.mihraiz.kswatch/RingColorPickerStyle.selectorColor.<get-selectorColor>|<get-selectorColor>(){}[0]
+    final val slideBar // io.github.mihraiz.kswatch/RingColorPickerStyle.slideBar|{}slideBar[0]
+        final fun <get-slideBar>(): io.github.mihraiz.kswatch/SlideBarStyle // io.github.mihraiz.kswatch/RingColorPickerStyle.slideBar.<get-slideBar>|<get-slideBar>(){}[0]
+    final val swatchRow // io.github.mihraiz.kswatch/RingColorPickerStyle.swatchRow|{}swatchRow[0]
+        final fun <get-swatchRow>(): io.github.mihraiz.kswatch/SwatchRowStyle // io.github.mihraiz.kswatch/RingColorPickerStyle.swatchRow.<get-swatchRow>|<get-swatchRow>(){}[0]
+
+    final fun copy(androidx.compose.ui.unit/Dp = ..., androidx.compose.ui.unit/Dp = ..., androidx.compose.ui.unit/Dp = ..., androidx.compose.ui.graphics/Color = ..., io.github.mihraiz.kswatch/SlideBarStyle = ..., io.github.mihraiz.kswatch/SwatchRowStyle = ..., androidx.compose.ui.text/TextStyle = ...): io.github.mihraiz.kswatch/RingColorPickerStyle // io.github.mihraiz.kswatch/RingColorPickerStyle.copy|copy(androidx.compose.ui.unit.Dp;androidx.compose.ui.unit.Dp;androidx.compose.ui.unit.Dp;androidx.compose.ui.graphics.Color;io.github.mihraiz.kswatch.SlideBarStyle;io.github.mihraiz.kswatch.SwatchRowStyle;androidx.compose.ui.text.TextStyle){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.mihraiz.kswatch/RingColorPickerStyle.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.mihraiz.kswatch/RingColorPickerStyle.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.mihraiz.kswatch/RingColorPickerStyle.toString|toString(){}[0]
+}
+
+final class io.github.mihraiz.kswatch/SimpleRingColorPickerStyle : io.github.mihraiz.kswatch/ColorPickerStyle { // io.github.mihraiz.kswatch/SimpleRingColorPickerStyle|null[0]
+    final val colorWidth // io.github.mihraiz.kswatch/SimpleRingColorPickerStyle.colorWidth|{}colorWidth[0]
+        final fun <get-colorWidth>(): androidx.compose.ui.unit/Dp // io.github.mihraiz.kswatch/SimpleRingColorPickerStyle.colorWidth.<get-colorWidth>|<get-colorWidth>(){}[0]
+    final val hexTextStyle // io.github.mihraiz.kswatch/SimpleRingColorPickerStyle.hexTextStyle|{}hexTextStyle[0]
+        final fun <get-hexTextStyle>(): androidx.compose.ui.text/TextStyle // io.github.mihraiz.kswatch/SimpleRingColorPickerStyle.hexTextStyle.<get-hexTextStyle>|<get-hexTextStyle>(){}[0]
+    final val pickerSize // io.github.mihraiz.kswatch/SimpleRingColorPickerStyle.pickerSize|{}pickerSize[0]
+        final fun <get-pickerSize>(): androidx.compose.ui.unit/Dp // io.github.mihraiz.kswatch/SimpleRingColorPickerStyle.pickerSize.<get-pickerSize>|<get-pickerSize>(){}[0]
+    final val swatchRow // io.github.mihraiz.kswatch/SimpleRingColorPickerStyle.swatchRow|{}swatchRow[0]
+        final fun <get-swatchRow>(): io.github.mihraiz.kswatch/SwatchRowStyle // io.github.mihraiz.kswatch/SimpleRingColorPickerStyle.swatchRow.<get-swatchRow>|<get-swatchRow>(){}[0]
+
+    final fun copy(androidx.compose.ui.unit/Dp = ..., androidx.compose.ui.unit/Dp = ..., io.github.mihraiz.kswatch/SwatchRowStyle = ..., androidx.compose.ui.text/TextStyle = ...): io.github.mihraiz.kswatch/SimpleRingColorPickerStyle // io.github.mihraiz.kswatch/SimpleRingColorPickerStyle.copy|copy(androidx.compose.ui.unit.Dp;androidx.compose.ui.unit.Dp;io.github.mihraiz.kswatch.SwatchRowStyle;androidx.compose.ui.text.TextStyle){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.mihraiz.kswatch/SimpleRingColorPickerStyle.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.mihraiz.kswatch/SimpleRingColorPickerStyle.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.mihraiz.kswatch/SimpleRingColorPickerStyle.toString|toString(){}[0]
+}
+
+final class io.github.mihraiz.kswatch/SlideBarStyle { // io.github.mihraiz.kswatch/SlideBarStyle|null[0]
+    final val borderColor // io.github.mihraiz.kswatch/SlideBarStyle.borderColor|{}borderColor[0]
+        final fun <get-borderColor>(): androidx.compose.ui.graphics/Color // io.github.mihraiz.kswatch/SlideBarStyle.borderColor.<get-borderColor>|<get-borderColor>(){}[0]
+    final val borderWidth // io.github.mihraiz.kswatch/SlideBarStyle.borderWidth|{}borderWidth[0]
+        final fun <get-borderWidth>(): androidx.compose.ui.unit/Dp // io.github.mihraiz.kswatch/SlideBarStyle.borderWidth.<get-borderWidth>|<get-borderWidth>(){}[0]
+    final val height // io.github.mihraiz.kswatch/SlideBarStyle.height|{}height[0]
+        final fun <get-height>(): androidx.compose.ui.unit/Dp // io.github.mihraiz.kswatch/SlideBarStyle.height.<get-height>|<get-height>(){}[0]
+    final val shape // io.github.mihraiz.kswatch/SlideBarStyle.shape|{}shape[0]
+        final fun <get-shape>(): androidx.compose.ui.graphics/Shape // io.github.mihraiz.kswatch/SlideBarStyle.shape.<get-shape>|<get-shape>(){}[0]
+    final val thumbColor // io.github.mihraiz.kswatch/SlideBarStyle.thumbColor|{}thumbColor[0]
+        final fun <get-thumbColor>(): androidx.compose.ui.graphics/Color // io.github.mihraiz.kswatch/SlideBarStyle.thumbColor.<get-thumbColor>|<get-thumbColor>(){}[0]
+    final val thumbRadius // io.github.mihraiz.kswatch/SlideBarStyle.thumbRadius|{}thumbRadius[0]
+        final fun <get-thumbRadius>(): androidx.compose.ui.unit/Dp // io.github.mihraiz.kswatch/SlideBarStyle.thumbRadius.<get-thumbRadius>|<get-thumbRadius>(){}[0]
+
+    final fun copy(androidx.compose.ui.graphics/Color = ..., androidx.compose.ui.unit/Dp = ..., androidx.compose.ui.unit/Dp = ..., androidx.compose.ui.graphics/Shape = ..., androidx.compose.ui.graphics/Color = ..., androidx.compose.ui.unit/Dp = ...): io.github.mihraiz.kswatch/SlideBarStyle // io.github.mihraiz.kswatch/SlideBarStyle.copy|copy(androidx.compose.ui.graphics.Color;androidx.compose.ui.unit.Dp;androidx.compose.ui.unit.Dp;androidx.compose.ui.graphics.Shape;androidx.compose.ui.graphics.Color;androidx.compose.ui.unit.Dp){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.mihraiz.kswatch/SlideBarStyle.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.mihraiz.kswatch/SlideBarStyle.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.mihraiz.kswatch/SlideBarStyle.toString|toString(){}[0]
+}
+
+final class io.github.mihraiz.kswatch/SwatchRowStyle { // io.github.mihraiz.kswatch/SwatchRowStyle|null[0]
+    final val borderColor // io.github.mihraiz.kswatch/SwatchRowStyle.borderColor|{}borderColor[0]
+        final fun <get-borderColor>(): androidx.compose.ui.graphics/Color // io.github.mihraiz.kswatch/SwatchRowStyle.borderColor.<get-borderColor>|<get-borderColor>(){}[0]
+    final val borderWidth // io.github.mihraiz.kswatch/SwatchRowStyle.borderWidth|{}borderWidth[0]
+        final fun <get-borderWidth>(): androidx.compose.ui.unit/Dp // io.github.mihraiz.kswatch/SwatchRowStyle.borderWidth.<get-borderWidth>|<get-borderWidth>(){}[0]
+    final val labelTextStyle // io.github.mihraiz.kswatch/SwatchRowStyle.labelTextStyle|{}labelTextStyle[0]
+        final fun <get-labelTextStyle>(): androidx.compose.ui.text/TextStyle // io.github.mihraiz.kswatch/SwatchRowStyle.labelTextStyle.<get-labelTextStyle>|<get-labelTextStyle>(){}[0]
+    final val shape // io.github.mihraiz.kswatch/SwatchRowStyle.shape|{}shape[0]
+        final fun <get-shape>(): androidx.compose.ui.graphics/Shape // io.github.mihraiz.kswatch/SwatchRowStyle.shape.<get-shape>|<get-shape>(){}[0]
+    final val size // io.github.mihraiz.kswatch/SwatchRowStyle.size|{}size[0]
+        final fun <get-size>(): androidx.compose.ui.unit/Dp // io.github.mihraiz.kswatch/SwatchRowStyle.size.<get-size>|<get-size>(){}[0]
+    final val spacing // io.github.mihraiz.kswatch/SwatchRowStyle.spacing|{}spacing[0]
+        final fun <get-spacing>(): androidx.compose.ui.unit/Dp // io.github.mihraiz.kswatch/SwatchRowStyle.spacing.<get-spacing>|<get-spacing>(){}[0]
+
+    final fun copy(androidx.compose.ui.unit/Dp = ..., androidx.compose.ui.graphics/Shape = ..., androidx.compose.ui.unit/Dp = ..., androidx.compose.ui.graphics/Color = ..., androidx.compose.ui.unit/Dp = ..., androidx.compose.ui.text/TextStyle = ...): io.github.mihraiz.kswatch/SwatchRowStyle // io.github.mihraiz.kswatch/SwatchRowStyle.copy|copy(androidx.compose.ui.unit.Dp;androidx.compose.ui.graphics.Shape;androidx.compose.ui.unit.Dp;androidx.compose.ui.graphics.Color;androidx.compose.ui.unit.Dp;androidx.compose.ui.text.TextStyle){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.mihraiz.kswatch/SwatchRowStyle.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.mihraiz.kswatch/SwatchRowStyle.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.mihraiz.kswatch/SwatchRowStyle.toString|toString(){}[0]
+}
+
+final object io.github.mihraiz.kswatch/ColorPickerDefaults { // io.github.mihraiz.kswatch/ColorPickerDefaults|null[0]
+    final fun circleStyle(androidx.compose.ui.unit/Dp, androidx.compose.ui.graphics/Color, io.github.mihraiz.kswatch/SlideBarStyle?, io.github.mihraiz.kswatch/SwatchRowStyle?, androidx.compose.ui.text/TextStyle?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): io.github.mihraiz.kswatch/CircleColorPickerStyle // io.github.mihraiz.kswatch/ColorPickerDefaults.circleStyle|circleStyle(androidx.compose.ui.unit.Dp;androidx.compose.ui.graphics.Color;io.github.mihraiz.kswatch.SlideBarStyle?;io.github.mihraiz.kswatch.SwatchRowStyle?;androidx.compose.ui.text.TextStyle?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+    final fun classicStyle(androidx.compose.ui.unit/Dp, androidx.compose.ui.graphics/Shape?, androidx.compose.ui.graphics/Color, io.github.mihraiz.kswatch/SlideBarStyle?, io.github.mihraiz.kswatch/SwatchRowStyle?, androidx.compose.ui.text/TextStyle?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): io.github.mihraiz.kswatch/ClassicColorPickerStyle // io.github.mihraiz.kswatch/ColorPickerDefaults.classicStyle|classicStyle(androidx.compose.ui.unit.Dp;androidx.compose.ui.graphics.Shape?;androidx.compose.ui.graphics.Color;io.github.mihraiz.kswatch.SlideBarStyle?;io.github.mihraiz.kswatch.SwatchRowStyle?;androidx.compose.ui.text.TextStyle?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+    final fun labels(kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/Function1<kotlin/String, kotlin/String> = ..., kotlin/Function1<kotlin/String, kotlin/String> = ..., kotlin/Function1<androidx.compose.ui.graphics/Color, kotlin/String> = ...): io.github.mihraiz.kswatch/ColorPickerLabels // io.github.mihraiz.kswatch/ColorPickerDefaults.labels|labels(kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.Function1<kotlin.String,kotlin.String>;kotlin.Function1<kotlin.String,kotlin.String>;kotlin.Function1<androidx.compose.ui.graphics.Color,kotlin.String>){}[0]
+    final fun ringStyle(androidx.compose.ui.unit/Dp, androidx.compose.ui.unit/Dp, androidx.compose.ui.unit/Dp, androidx.compose.ui.graphics/Color, io.github.mihraiz.kswatch/SlideBarStyle?, io.github.mihraiz.kswatch/SwatchRowStyle?, androidx.compose.ui.text/TextStyle?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): io.github.mihraiz.kswatch/RingColorPickerStyle // io.github.mihraiz.kswatch/ColorPickerDefaults.ringStyle|ringStyle(androidx.compose.ui.unit.Dp;androidx.compose.ui.unit.Dp;androidx.compose.ui.unit.Dp;androidx.compose.ui.graphics.Color;io.github.mihraiz.kswatch.SlideBarStyle?;io.github.mihraiz.kswatch.SwatchRowStyle?;androidx.compose.ui.text.TextStyle?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+    final fun simpleRingStyle(androidx.compose.ui.unit/Dp, androidx.compose.ui.unit/Dp, io.github.mihraiz.kswatch/SwatchRowStyle?, androidx.compose.ui.text/TextStyle?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): io.github.mihraiz.kswatch/SimpleRingColorPickerStyle // io.github.mihraiz.kswatch/ColorPickerDefaults.simpleRingStyle|simpleRingStyle(androidx.compose.ui.unit.Dp;androidx.compose.ui.unit.Dp;io.github.mihraiz.kswatch.SwatchRowStyle?;androidx.compose.ui.text.TextStyle?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+    final fun slideBarStyle(androidx.compose.ui.graphics/Color, androidx.compose.ui.unit/Dp, androidx.compose.ui.unit/Dp, androidx.compose.ui.graphics/Shape?, androidx.compose.ui.graphics/Color, androidx.compose.ui.unit/Dp, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): io.github.mihraiz.kswatch/SlideBarStyle // io.github.mihraiz.kswatch/ColorPickerDefaults.slideBarStyle|slideBarStyle(androidx.compose.ui.graphics.Color;androidx.compose.ui.unit.Dp;androidx.compose.ui.unit.Dp;androidx.compose.ui.graphics.Shape?;androidx.compose.ui.graphics.Color;androidx.compose.ui.unit.Dp;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+    final fun swatchRowStyle(androidx.compose.ui.unit/Dp, androidx.compose.ui.graphics/Shape?, androidx.compose.ui.unit/Dp, androidx.compose.ui.graphics/Color, androidx.compose.ui.unit/Dp, androidx.compose.ui.text/TextStyle?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): io.github.mihraiz.kswatch/SwatchRowStyle // io.github.mihraiz.kswatch/ColorPickerDefaults.swatchRowStyle|swatchRowStyle(androidx.compose.ui.unit.Dp;androidx.compose.ui.graphics.Shape?;androidx.compose.ui.unit.Dp;androidx.compose.ui.graphics.Color;androidx.compose.ui.unit.Dp;androidx.compose.ui.text.TextStyle?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+}
+
+final object io.github.mihraiz.kswatch/InMemoryRecentColorsStore : io.github.mihraiz.kswatch/RecentColorsStore { // io.github.mihraiz.kswatch/InMemoryRecentColorsStore|null[0]
+    final suspend fun load(): kotlin.collections/List<androidx.compose.ui.graphics/Color> // io.github.mihraiz.kswatch/InMemoryRecentColorsStore.load|load(){}[0]
+    final suspend fun save(kotlin.collections/List<androidx.compose.ui.graphics/Color>) // io.github.mihraiz.kswatch/InMemoryRecentColorsStore.save|save(kotlin.collections.List<androidx.compose.ui.graphics.Color>){}[0]
+}
+
+final val io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_CircleColorPickerStyle$stableprop // io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_CircleColorPickerStyle$stableprop|#static{}io_github_mihraiz_kswatch_CircleColorPickerStyle$stableprop[0]
+final val io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_ClassicColorPickerStyle$stableprop // io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_ClassicColorPickerStyle$stableprop|#static{}io_github_mihraiz_kswatch_ClassicColorPickerStyle$stableprop[0]
+final val io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_ColorPickerDefaults$stableprop // io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_ColorPickerDefaults$stableprop|#static{}io_github_mihraiz_kswatch_ColorPickerDefaults$stableprop[0]
+final val io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_ColorPickerLabels$stableprop // io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_ColorPickerLabels$stableprop|#static{}io_github_mihraiz_kswatch_ColorPickerLabels$stableprop[0]
+final val io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_ColorPickerState$stableprop // io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_ColorPickerState$stableprop|#static{}io_github_mihraiz_kswatch_ColorPickerState$stableprop[0]
+final val io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_InMemoryRecentColorsStore$stableprop // io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_InMemoryRecentColorsStore$stableprop|#static{}io_github_mihraiz_kswatch_InMemoryRecentColorsStore$stableprop[0]
+final val io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_RecentColorsState$stableprop // io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_RecentColorsState$stableprop|#static{}io_github_mihraiz_kswatch_RecentColorsState$stableprop[0]
+final val io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_RingColorPickerStyle$stableprop // io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_RingColorPickerStyle$stableprop|#static{}io_github_mihraiz_kswatch_RingColorPickerStyle$stableprop[0]
+final val io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_SimpleRingColorPickerStyle$stableprop // io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_SimpleRingColorPickerStyle$stableprop|#static{}io_github_mihraiz_kswatch_SimpleRingColorPickerStyle$stableprop[0]
+final val io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_SlideBarStyle$stableprop // io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_SlideBarStyle$stableprop|#static{}io_github_mihraiz_kswatch_SlideBarStyle$stableprop[0]
+final val io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_SwatchRowStyle$stableprop // io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_SwatchRowStyle$stableprop|#static{}io_github_mihraiz_kswatch_SwatchRowStyle$stableprop[0]
+
+final fun (androidx.compose.ui.graphics/Color).io.github.mihraiz.kswatch.ext/toHex(kotlin/Boolean = ..., kotlin/Boolean = ...): kotlin/String // io.github.mihraiz.kswatch.ext/toHex|toHex@androidx.compose.ui.graphics.Color(kotlin.Boolean;kotlin.Boolean){}[0]
+final fun (androidx.compose.ui/Modifier).io.github.mihraiz.kswatch.ext/transparentBackground(kotlin/Int = ...): androidx.compose.ui/Modifier // io.github.mihraiz.kswatch.ext/transparentBackground|transparentBackground@androidx.compose.ui.Modifier(kotlin.Int){}[0]
+final fun io.github.mihraiz.kswatch.pickers/CircleColorPicker(androidx.compose.ui/Modifier?, io.github.mihraiz.kswatch/ColorPickerState?, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, io.github.mihraiz.kswatch/CircleColorPickerStyle?, io.github.mihraiz.kswatch/ColorPickerLabels?, kotlin.collections/List<androidx.compose.ui.graphics/Color>?, kotlin/String?, io.github.mihraiz.kswatch/RecentColorsState?, kotlin/String?, kotlin/Boolean, kotlin/String?, kotlin/Function1<androidx.compose.ui.graphics/Color, kotlin/Unit>?, kotlin/Function1<androidx.compose.ui.graphics/Color, kotlin/Unit>?, kotlin/Function0<kotlin/Unit>?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int, kotlin/Int) // io.github.mihraiz.kswatch.pickers/CircleColorPicker|CircleColorPicker(androidx.compose.ui.Modifier?;io.github.mihraiz.kswatch.ColorPickerState?;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;io.github.mihraiz.kswatch.CircleColorPickerStyle?;io.github.mihraiz.kswatch.ColorPickerLabels?;kotlin.collections.List<androidx.compose.ui.graphics.Color>?;kotlin.String?;io.github.mihraiz.kswatch.RecentColorsState?;kotlin.String?;kotlin.Boolean;kotlin.String?;kotlin.Function1<androidx.compose.ui.graphics.Color,kotlin.Unit>?;kotlin.Function1<androidx.compose.ui.graphics.Color,kotlin.Unit>?;kotlin.Function0<kotlin.Unit>?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+final fun io.github.mihraiz.kswatch.pickers/ClassicColorPicker(androidx.compose.ui/Modifier?, io.github.mihraiz.kswatch/ColorPickerState?, kotlin/Boolean, io.github.mihraiz.kswatch/ClassicColorPickerStyle?, io.github.mihraiz.kswatch/ColorPickerLabels?, kotlin.collections/List<androidx.compose.ui.graphics/Color>?, kotlin/String?, io.github.mihraiz.kswatch/RecentColorsState?, kotlin/String?, kotlin/Boolean, kotlin/String?, kotlin/Function1<androidx.compose.ui.graphics/Color, kotlin/Unit>?, kotlin/Function1<androidx.compose.ui.graphics/Color, kotlin/Unit>?, kotlin/Function0<kotlin/Unit>?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int, kotlin/Int) // io.github.mihraiz.kswatch.pickers/ClassicColorPicker|ClassicColorPicker(androidx.compose.ui.Modifier?;io.github.mihraiz.kswatch.ColorPickerState?;kotlin.Boolean;io.github.mihraiz.kswatch.ClassicColorPickerStyle?;io.github.mihraiz.kswatch.ColorPickerLabels?;kotlin.collections.List<androidx.compose.ui.graphics.Color>?;kotlin.String?;io.github.mihraiz.kswatch.RecentColorsState?;kotlin.String?;kotlin.Boolean;kotlin.String?;kotlin.Function1<androidx.compose.ui.graphics.Color,kotlin.Unit>?;kotlin.Function1<androidx.compose.ui.graphics.Color,kotlin.Unit>?;kotlin.Function0<kotlin.Unit>?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+final fun io.github.mihraiz.kswatch.pickers/RingColorPicker(androidx.compose.ui/Modifier?, io.github.mihraiz.kswatch/ColorPickerState?, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, io.github.mihraiz.kswatch/RingColorPickerStyle?, io.github.mihraiz.kswatch/ColorPickerLabels?, kotlin.collections/List<androidx.compose.ui.graphics/Color>?, kotlin/String?, io.github.mihraiz.kswatch/RecentColorsState?, kotlin/String?, kotlin/Boolean, kotlin/String?, kotlin/Function1<androidx.compose.ui.graphics/Color, kotlin/Unit>?, kotlin/Function1<androidx.compose.ui.graphics/Color, kotlin/Unit>?, kotlin/Function0<kotlin/Unit>?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int, kotlin/Int) // io.github.mihraiz.kswatch.pickers/RingColorPicker|RingColorPicker(androidx.compose.ui.Modifier?;io.github.mihraiz.kswatch.ColorPickerState?;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;io.github.mihraiz.kswatch.RingColorPickerStyle?;io.github.mihraiz.kswatch.ColorPickerLabels?;kotlin.collections.List<androidx.compose.ui.graphics.Color>?;kotlin.String?;io.github.mihraiz.kswatch.RecentColorsState?;kotlin.String?;kotlin.Boolean;kotlin.String?;kotlin.Function1<androidx.compose.ui.graphics.Color,kotlin.Unit>?;kotlin.Function1<androidx.compose.ui.graphics.Color,kotlin.Unit>?;kotlin.Function0<kotlin.Unit>?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+final fun io.github.mihraiz.kswatch.pickers/SimpleRingColorPicker(androidx.compose.ui/Modifier?, io.github.mihraiz.kswatch/ColorPickerState?, kotlin/Int, kotlin/Int, io.github.mihraiz.kswatch/SimpleRingColorPickerStyle?, io.github.mihraiz.kswatch/ColorPickerLabels?, kotlin.collections/List<androidx.compose.ui.graphics/Color>?, kotlin/String?, io.github.mihraiz.kswatch/RecentColorsState?, kotlin/String?, kotlin/Boolean, kotlin/String?, kotlin/Function1<androidx.compose.ui.graphics/Color, kotlin/Unit>?, kotlin/Function1<androidx.compose.ui.graphics/Color, kotlin/Unit>?, kotlin/Function0<kotlin/Unit>?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int, kotlin/Int) // io.github.mihraiz.kswatch.pickers/SimpleRingColorPicker|SimpleRingColorPicker(androidx.compose.ui.Modifier?;io.github.mihraiz.kswatch.ColorPickerState?;kotlin.Int;kotlin.Int;io.github.mihraiz.kswatch.SimpleRingColorPickerStyle?;io.github.mihraiz.kswatch.ColorPickerLabels?;kotlin.collections.List<androidx.compose.ui.graphics.Color>?;kotlin.String?;io.github.mihraiz.kswatch.RecentColorsState?;kotlin.String?;kotlin.Boolean;kotlin.String?;kotlin.Function1<androidx.compose.ui.graphics.Color,kotlin.Unit>?;kotlin.Function1<androidx.compose.ui.graphics.Color,kotlin.Unit>?;kotlin.Function0<kotlin.Unit>?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+final fun io.github.mihraiz.kswatch/ColorPickerBottomSheet(kotlin/Boolean, kotlin/Function0<kotlin/Unit>, androidx.compose.material3/SheetState, androidx.compose.ui/Modifier?, androidx.compose.ui.graphics/Color, androidx.compose.ui.graphics/Shape?, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // io.github.mihraiz.kswatch/ColorPickerBottomSheet|ColorPickerBottomSheet(kotlin.Boolean;kotlin.Function0<kotlin.Unit>;androidx.compose.material3.SheetState;androidx.compose.ui.Modifier?;androidx.compose.ui.graphics.Color;androidx.compose.ui.graphics.Shape?;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun io.github.mihraiz.kswatch/ColorPickerBottomSheet(kotlin/Boolean, kotlin/Function0<kotlin/Unit>, androidx.compose.ui/Modifier?, androidx.compose.ui.graphics/Color, androidx.compose.ui.graphics/Shape?, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // io.github.mihraiz.kswatch/ColorPickerBottomSheet|ColorPickerBottomSheet(kotlin.Boolean;kotlin.Function0<kotlin.Unit>;androidx.compose.ui.Modifier?;androidx.compose.ui.graphics.Color;androidx.compose.ui.graphics.Shape?;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun io.github.mihraiz.kswatch/ColorPickerDialog(kotlin/Boolean, kotlin/Function0<kotlin/Unit>, androidx.compose.ui/Modifier?, androidx.compose.ui.window/DialogProperties?, androidx.compose.ui.graphics/Color, androidx.compose.ui.graphics/Shape?, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // io.github.mihraiz.kswatch/ColorPickerDialog|ColorPickerDialog(kotlin.Boolean;kotlin.Function0<kotlin.Unit>;androidx.compose.ui.Modifier?;androidx.compose.ui.window.DialogProperties?;androidx.compose.ui.graphics.Color;androidx.compose.ui.graphics.Shape?;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_CircleColorPickerStyle$stableprop_getter(): kotlin/Int // io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_CircleColorPickerStyle$stableprop_getter|io_github_mihraiz_kswatch_CircleColorPickerStyle$stableprop_getter(){}[0]
+final fun io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_ClassicColorPickerStyle$stableprop_getter(): kotlin/Int // io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_ClassicColorPickerStyle$stableprop_getter|io_github_mihraiz_kswatch_ClassicColorPickerStyle$stableprop_getter(){}[0]
+final fun io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_ColorPickerDefaults$stableprop_getter(): kotlin/Int // io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_ColorPickerDefaults$stableprop_getter|io_github_mihraiz_kswatch_ColorPickerDefaults$stableprop_getter(){}[0]
+final fun io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_ColorPickerLabels$stableprop_getter(): kotlin/Int // io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_ColorPickerLabels$stableprop_getter|io_github_mihraiz_kswatch_ColorPickerLabels$stableprop_getter(){}[0]
+final fun io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_ColorPickerState$stableprop_getter(): kotlin/Int // io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_ColorPickerState$stableprop_getter|io_github_mihraiz_kswatch_ColorPickerState$stableprop_getter(){}[0]
+final fun io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_InMemoryRecentColorsStore$stableprop_getter(): kotlin/Int // io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_InMemoryRecentColorsStore$stableprop_getter|io_github_mihraiz_kswatch_InMemoryRecentColorsStore$stableprop_getter(){}[0]
+final fun io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_RecentColorsState$stableprop_getter(): kotlin/Int // io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_RecentColorsState$stableprop_getter|io_github_mihraiz_kswatch_RecentColorsState$stableprop_getter(){}[0]
+final fun io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_RingColorPickerStyle$stableprop_getter(): kotlin/Int // io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_RingColorPickerStyle$stableprop_getter|io_github_mihraiz_kswatch_RingColorPickerStyle$stableprop_getter(){}[0]
+final fun io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_SimpleRingColorPickerStyle$stableprop_getter(): kotlin/Int // io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_SimpleRingColorPickerStyle$stableprop_getter|io_github_mihraiz_kswatch_SimpleRingColorPickerStyle$stableprop_getter(){}[0]
+final fun io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_SlideBarStyle$stableprop_getter(): kotlin/Int // io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_SlideBarStyle$stableprop_getter|io_github_mihraiz_kswatch_SlideBarStyle$stableprop_getter(){}[0]
+final fun io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_SwatchRowStyle$stableprop_getter(): kotlin/Int // io.github.mihraiz.kswatch/io_github_mihraiz_kswatch_SwatchRowStyle$stableprop_getter|io_github_mihraiz_kswatch_SwatchRowStyle$stableprop_getter(){}[0]
+final fun io.github.mihraiz.kswatch/rememberColorPickerState(androidx.compose.ui.graphics/Color, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): io.github.mihraiz.kswatch/ColorPickerState // io.github.mihraiz.kswatch/rememberColorPickerState|rememberColorPickerState(androidx.compose.ui.graphics.Color;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun io.github.mihraiz.kswatch/rememberRecentColorsState(kotlin/Int, io.github.mihraiz.kswatch/RecentColorsStore?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): io.github.mihraiz.kswatch/RecentColorsState // io.github.mihraiz.kswatch/rememberRecentColorsState|rememberRecentColorsState(kotlin.Int;io.github.mihraiz.kswatch.RecentColorsStore?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]

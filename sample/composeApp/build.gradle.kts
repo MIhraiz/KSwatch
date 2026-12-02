@@ -33,6 +33,7 @@ kotlin {
         val commonMain by getting {
             dependencies {
                 implementation(project(":kswatch"))
+                implementation(project(":kswatch-datastore"))
                 implementation(compose.runtime)
                 implementation(compose.foundation)
                 implementation(compose.material3)
@@ -44,6 +45,7 @@ kotlin {
         val androidMain by getting {
             dependencies {
                 implementation(libs.androidx.activityCompose)
+                implementation(libs.androidx.coreSplashscreen)
                 implementation(libs.compose.uitooling)
                 implementation(compose.ui)
             }
@@ -72,6 +74,10 @@ compose.desktop {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageVersion = "1.0.0"
             packageName = "KSwatchSample"
+
+            windows { iconFile.set(project.file("icons/kswatch.ico")) }
+            macOS { iconFile.set(project.file("icons/kswatch.icns")) }
+            linux { iconFile.set(project.file("icons/kswatch.png")) }
         }
     }
 }

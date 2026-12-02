@@ -1,5 +1,5 @@
 import UIKit
-import ComposeApp
+import SampleApp
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {

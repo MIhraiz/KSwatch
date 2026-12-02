@@ -1,11 +1,8 @@
 package io.github.mihraiz.kswatch.helper
 
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.IntSize
 import io.github.mihraiz.kswatch.data.ColorRange
 import io.github.mihraiz.kswatch.ext.blue
-import io.github.mihraiz.kswatch.ext.toHsv
 import io.github.mihraiz.kswatch.ext.darken
 import io.github.mihraiz.kswatch.ext.green
 import io.github.mihraiz.kswatch.ext.lighten
@@ -85,18 +82,6 @@ internal object ColorPickerHelper {
             rangeColor.green().lighten(xProgress).darken(yProgress),
             rangeColor.blue().lighten(xProgress).darken(yProgress),
             (255 * alpha).roundToInt()
-        )
-    }
-
-    /**
-     * Inverse of [classicColorAt] for the picker area. The max channel is scaled by V and
-     * the min channel is raised by the lighten amount, so x = width * S and y = height * (1 - V).
-     */
-    fun calculateInitialPickerLocation(initialColor: Color, size: IntSize): Offset {
-        val hsv = initialColor.toHsv()
-        return Offset(
-            x = size.width * hsv.saturation,
-            y = size.height * (1f - hsv.value)
         )
     }
 }

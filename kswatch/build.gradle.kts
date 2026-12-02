@@ -1,20 +1,28 @@
+import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.KotlinMultiplatform
+
 plugins {
     alias(libs.plugins.multiplatform)
     alias(libs.plugins.compose)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.android.kmp.library)
     alias(libs.plugins.maven.publish)
+    alias(libs.plugins.dokka)
 
 }
 
 
 kotlin {
+    explicitApi()
+    @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
+    abiValidation()
     // JVM and Android
     jvmToolchain(11)
     android {
         namespace = "io.github.mihraiz.kswatch"
         compileSdk = 37
         minSdk = 29
+        withHostTest {}
     }
     jvm()
     // iOS
@@ -24,9 +32,7 @@ kotlin {
     macosArm64()
 
     js(IR) {
-        nodejs {
-            binaries.executable() // Enables production executables for Node.js
-        }
+        nodejs()
     }
 
     @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
@@ -38,12 +44,11 @@ kotlin {
     sourceSets {
         val commonMain by getting {
             dependencies {
-                // Move Compose dependencies out of commonMain
-                // since not all platforms support it
-                implementation(compose.runtime)
+                // Compose runtime and ui types, and material3's SheetState, appear in the public API.
+                api(compose.runtime)
+                api(compose.ui)
+                api(compose.material3)
                 implementation(compose.foundation)
-                implementation(compose.material3)
-                implementation(compose.components.resources)
             }
         }
 
@@ -54,41 +59,15 @@ kotlin {
             }
         }
 
-
-        val androidMain by getting {
+        val jvmTest by getting {
             dependencies {
-                implementation(libs.androidx.appcompat)
-                implementation(libs.androidx.activityCompose)
-                implementation(libs.compose.uitooling)
-                implementation(compose.ui)
+                implementation(libs.compose.ui.test)
+                implementation(compose.desktop.currentOs)
             }
         }
-        val iosMain by getting {
-            dependencies {
-                implementation(compose.ui)
-            }
-        }
-        val macosMain by getting {
-            dependencies {
-                implementation(compose.ui)
-            }
-        }
-        val jvmMain by getting {
-            dependencies {
-                implementation(compose.desktop.common)
-                implementation(compose.ui)
-            }
-        }
-        val jsMain by getting {
-            dependencies {
-                implementation(libs.kotlin.node)
-            }
-        }
-
-
     }
 }
 
-tasks.register("prepareJsBuild") {
-    dependsOn("kswatch:jsPackageJson", "kswatch:kotlinNodeJsSetup")
+mavenPublishing {
+    configure(KotlinMultiplatform(javadocJar = JavadocJar.Empty()))
 }

@@ -1,0 +1,43 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: jvm
+            os: ubuntu-latest
+            run: xvfb-run -a ./gradlew :kswatch:jvmTest :kswatch-datastore:jvmTest
+          - name: android
+            os: ubuntu-latest
+            run: ./gradlew :kswatch:testAndroidHostTest :kswatch-datastore:assemble :sample:androidApp:assembleDebug
+          - name: web
+            os: ubuntu-latest
+            run: CHROME_BIN="$(command -v google-chrome)" ./gradlew :kswatch:jsNodeTest :kswatch:wasmJsBrowserTest
+          - name: apple
+            os: macos-latest
+            run: ./gradlew :kswatch:macosArm64Test :kswatch:iosSimulatorArm64Test :kswatch:compileKotlinIosArm64 :kswatch:compileKotlinIosSimulatorArm64 :kswatch:compileKotlinMacosArm64 :kswatch-datastore:compileKotlinIosArm64 :kswatch-datastore:compileKotlinIosSimulatorArm64 :kswatch-datastore:compileKotlinMacosArm64 :sample:composeApp:compileKotlinIosSimulatorArm64 checkKotlinAbi
+          - name: docs
+            os: ubuntu-latest
+            run: ./gradlew dokkaGenerate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+      - run: ${{ matrix.run }}

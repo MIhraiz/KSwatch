@@ -1,174 +1,197 @@
 package io.github.mihraiz.kswatch.pickers
 
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import io.github.mihraiz.kswatch.data.ColorRange
+import io.github.mihraiz.kswatch.ClassicColorPickerStyle
+import io.github.mihraiz.kswatch.ColorPickerDefaults
+import io.github.mihraiz.kswatch.ColorPickerLabels
+import io.github.mihraiz.kswatch.ColorPickerState
+import io.github.mihraiz.kswatch.PickerChrome
+import io.github.mihraiz.kswatch.RecentColorsState
 import io.github.mihraiz.kswatch.data.Colors.gradientColors
-import io.github.mihraiz.kswatch.ext.blue
-import io.github.mihraiz.kswatch.ext.darken
 import io.github.mihraiz.kswatch.ext.drawColorSelector
-import io.github.mihraiz.kswatch.ext.green
-import io.github.mihraiz.kswatch.ext.lighten
-import io.github.mihraiz.kswatch.ext.red
-import io.github.mihraiz.kswatch.helper.ColorPickerHelper
-import io.github.mihraiz.kswatch.helper.ColorPickerHelper.calculateInitialPickerLocation
-import kotlin.math.roundToInt
+import io.github.mihraiz.kswatch.helper.Axis
+import io.github.mihraiz.kswatch.helper.ClassicCoords
+import io.github.mihraiz.kswatch.helper.ContinuousBigStep
+import io.github.mihraiz.kswatch.helper.ContinuousStep
+import io.github.mihraiz.kswatch.helper.HueBigStep
+import io.github.mihraiz.kswatch.helper.HueStep
+import io.github.mihraiz.kswatch.helper.pickerArea
+import io.github.mihraiz.kswatch.helper.LocalRecompositionProbe
+import io.github.mihraiz.kswatch.helper.PickerModel
+import io.github.mihraiz.kswatch.helper.PickerTestTags
+import io.github.mihraiz.kswatch.helper.classicCoordsOf
+import io.github.mihraiz.kswatch.helper.hueColor
+import io.github.mihraiz.kswatch.helper.pickGestures
+import io.github.mihraiz.kswatch.helper.toColor
+import io.github.mihraiz.kswatch.rememberColorPickerState
 
-@ExperimentalComposeUiApi
+/**
+ * Color picker with a square saturation/value area, a hue bar and an optional
+ * alpha bar. [state] is the source of truth: the picker follows external writes
+ * to [ColorPickerState.color] by repositioning its selector and thumbs.
+ *
+ * @param state Holds the current color, see [rememberColorPickerState].
+ * @param showAlphaBar Sets the visibility of the alpha bar.
+ * @param style Appearance of the picker, see [ColorPickerDefaults.classicStyle].
+ * @param labels Text for accessibility services, see [ColorPickerDefaults.labels].
+ * @param palette Recommended colors shown as tappable swatches. Hidden when empty.
+ * @param paletteLabel Label above the palette row. Empty string hides the label.
+ * @param recentColorsState Recently used colors. Row hidden when null.
+ * @param recentColorsLabel Label above the recents row. Empty string hides the label.
+ * @param showPreview Sets the visibility of the swatch and hex readout.
+ * @param confirmLabel Text of the confirm button.
+ * @param onConfirm When set, a confirm button is shown and runs with the picked color.
+ * @param onColorChanged Runs on every color change made through the picker.
+ * @param onColorChangeFinished Runs when a drag or tap on the picker, a bar or a swatch ends.
+ */
 @Composable
-internal fun ClassicColorPicker(
+public fun ClassicColorPicker(
     modifier: Modifier = Modifier,
-    showAlphaBar: Boolean,
-    initialColor: Color = Color.Red,
-    onPickedColor: (Color) -> Unit
+    state: ColorPickerState = rememberColorPickerState(),
+    showAlphaBar: Boolean = true,
+    style: ClassicColorPickerStyle = ColorPickerDefaults.classicStyle(),
+    labels: ColorPickerLabels = ColorPickerDefaults.labels(),
+    palette: List<Color> = emptyList(),
+    paletteLabel: String = "Colors",
+    recentColorsState: RecentColorsState? = null,
+    recentColorsLabel: String = "Recent",
+    showPreview: Boolean = true,
+    confirmLabel: String = "Select",
+    onConfirm: ((Color) -> Unit)? = null,
+    onColorChanged: ((Color) -> Unit)? = null,
+    onColorChangeFinished: (() -> Unit)? = null,
 ) {
-    var pickerLocation by remember {
-        mutableStateOf(Offset.Zero)
-    }
-    var colorPickerSize by remember {
-        mutableStateOf(IntSize(1, 1))
-    }
-    var alpha by remember {
-        mutableStateOf(initialColor.alpha)
-    }
-    var rangeColor by remember {
-        mutableStateOf(initialColor)
-    }
-    var color by remember {
-        mutableStateOf(initialColor)
-    }
-    LaunchedEffect(colorPickerSize, initialColor) {
-        if (colorPickerSize.width > 1 && colorPickerSize.height > 1) {
-            pickerLocation = calculateInitialPickerLocation(initialColor, colorPickerSize)
+    val probe = LocalRecompositionProbe.current
+    probe?.invoke("picker")
+    val model = remember { PickerModel<ClassicCoords>() }
+
+    fun coords(): ClassicCoords = model.resolve(state.color, ::classicCoordsOf)
+
+    fun update(next: ClassicCoords) {
+        val color = next.toColor()
+        model.commit(color, next)
+        if (color != state.color) {
+            state.color = color
+            onColorChanged?.invoke(color)
         }
     }
-    LaunchedEffect(rangeColor, pickerLocation, colorPickerSize, alpha) {
-        val xProgress = (1f - (pickerLocation.x / colorPickerSize.width)).coerceIn(0f, 1f)
-        val yProgress = (pickerLocation.y / colorPickerSize.height).coerceIn(0f, 1f)
-        if(xProgress.isNaN().not()&&yProgress.isNaN().not()){
-            color = Color(
-                rangeColor
-                    .red()
-                    .lighten(xProgress)
-                    .darken(yProgress),
-                rangeColor
-                    .green()
-                    .lighten(xProgress)
-                    .darken(yProgress),
-                rangeColor
-                    .blue()
-                    .lighten(xProgress)
-                    .darken(yProgress),
-                alpha = (255 * alpha).roundToInt()
-            )
-        }
-    }
-    LaunchedEffect(color) {
-        onPickedColor(color)
-    }
-    Column(modifier = Modifier.width(IntrinsicSize.Max)) {
+
+    val focused = remember { mutableStateOf(false) }
+    Column(modifier = modifier.width(style.pickerSize), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
-            modifier = modifier
-                .onSizeChanged {
-                    colorPickerSize = it
-                }.pointerInput(Unit) {
-                    detectDragGestures { change, _ ->
-                        val x = change.position.x.coerceIn(0f, colorPickerSize.width.toFloat())
-                        val y = change.position.y.coerceIn(0f, colorPickerSize.height.toFloat())
-                        pickerLocation = Offset(x, y)
+            Modifier.aspectRatio(1f).testTag(PickerTestTags.Canvas).pickGestures(
+                onPick = { position, size ->
+                    if (size.width == 0 || size.height == 0) return@pickGestures
+                    update(
+                        coords().copy(
+                            saturation = (position.x / size.width).coerceIn(0f, 1f),
+                            value = 1f - (position.y / size.height).coerceIn(0f, 1f),
+                        )
+                    )
+                },
+                onFinished = { onColorChangeFinished?.invoke() },
+            ).pickerArea(
+                label = labels.colorArea,
+                stateDescription = { labels.describeColor(state.color) },
+                horizontal = Axis(
+                    label = labels.saturation,
+                    value = { coords().saturation },
+                    onValue = { update(coords().copy(saturation = it)) },
+                    step = ContinuousStep,
+                    bigStep = ContinuousBigStep,
+                ),
+                vertical = Axis(
+                    label = labels.brightness,
+                    value = { coords().value },
+                    onValue = { update(coords().copy(value = it)) },
+                    step = ContinuousStep,
+                    bigStep = ContinuousBigStep,
+                ),
+                labels = labels,
+                onFinished = { onColorChangeFinished?.invoke() },
+                focused = focused,
+            )
+        ) {
+            Spacer(
+                Modifier.fillMaxSize().clip(style.pickerShape).drawWithCache {
+                    probe?.invoke("cache:canvas")
+                    val vertical = Brush.verticalGradient(listOf(Color.Transparent, Color.Black))
+                    var lastHue = Float.NaN
+                    var horizontal: Brush? = null
+                    onDrawBehind {
+                        val hue = coords().hue
+                        if (hue != lastHue) {
+                            horizontal = Brush.horizontalGradient(listOf(Color.White, hueColor(hue)))
+                            lastHue = hue
+                        }
+                        drawRect(horizontal!!)
+                        drawRect(vertical)
                     }
                 }
-                .size(200.dp)
-        ) {
-            Canvas(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .clip(RoundedCornerShape(8.dp))
-            ) {
-                drawRect(Brush.horizontalGradient(listOf(Color.White, rangeColor)))
-                drawRect(Brush.verticalGradient(listOf(Color.Transparent, Color.Black)))
-            }
-            Canvas(modifier = Modifier.fillMaxSize()) {
-                this.drawColorSelector(color.copy(alpha = 1f), pickerLocation)
-            }
+            )
+            Spacer(
+                Modifier.fillMaxSize().drawBehind {
+                    val c = coords()
+                    drawColorSelector(
+                        state.color.copy(alpha = 1f),
+                        Offset(size.width * c.saturation, size.height * (1f - c.value)),
+                        style.selectorColor,
+                        focused = focused.value,
+                    )
+                }
+            )
         }
-        Spacer(modifier = Modifier.height(16.dp))
-        ColorSlideBar(colors = gradientColors, initialColor = initialColor) {
-            val (rangeProgress, range) = ColorPickerHelper.calculateRangeProgress(it.toDouble())
-            val red: Int
-            val green: Int
-            val blue: Int
-            when (range) {
-                ColorRange.RedToYellow -> {
-                    red = 255
-                    green = (255 * rangeProgress).roundToInt()
-                    blue = 0
-                }
-
-                ColorRange.YellowToGreen -> {
-                    red = (255 * (1 - rangeProgress)).roundToInt()
-                    green = 255
-                    blue = 0
-                }
-
-                ColorRange.GreenToCyan -> {
-                    red = 0
-                    green = 255
-                    blue = (255 * rangeProgress).roundToInt()
-                }
-
-                ColorRange.CyanToBlue -> {
-                    red = 0
-                    green = (255 * (1 - rangeProgress)).roundToInt()
-                    blue = 255
-                }
-
-                ColorRange.BlueToPurple -> {
-                    red = (255 * rangeProgress).roundToInt()
-                    green = 0
-                    blue = 255
-                }
-
-                ColorRange.PurpleToRed -> {
-                    red = 255
-                    green = 0
-                    blue = (255 * (1 - rangeProgress)).roundToInt()
-                }
-            }
-            rangeColor = Color(red, green, blue)
-        }
+        Spacer(Modifier.height(16.dp))
+        ColorSlideBar(
+            label = labels.hue,
+            colors = { gradientColors },
+            progress = { coords().hue },
+            style = style.slideBar,
+            onProgressChange = { update(coords().copy(hue = it)) },
+            onDragEnd = { onColorChangeFinished?.invoke() },
+            modifier = Modifier.testTag(PickerTestTags.HueBar),
+            displayMax = 360f,
+            step = HueStep,
+            bigStep = HueBigStep,
+        )
         if (showAlphaBar) {
-            Spacer(modifier = Modifier.height(16.dp))
-            ColorSlideBar(colors = listOf(Color.Transparent, rangeColor),initialColor=initialColor) {
-                alpha = it
-            }
+            Spacer(Modifier.height(16.dp))
+            ColorSlideBar(
+                label = labels.alpha,
+                colors = { listOf(Color.Transparent, hueColor(coords().hue)) },
+                progress = { coords().alpha },
+                style = style.slideBar,
+                onProgressChange = { update(coords().copy(alpha = it)) },
+                onDragEnd = { onColorChangeFinished?.invoke() },
+                modifier = Modifier.testTag(PickerTestTags.AlphaBar),
+            )
         }
+        PickerChrome(
+            state = state, palette = palette, paletteLabel = paletteLabel,
+            recentColorsState = recentColorsState, recentColorsLabel = recentColorsLabel,
+            showPreview = showPreview, confirmLabel = confirmLabel, onConfirm = onConfirm,
+            swatchRow = style.swatchRow, hexTextStyle = style.hexTextStyle,
+            onColorChanged = onColorChanged, onColorChangeFinished = onColorChangeFinished,
+            labels = labels,
+        )
     }
-
-
 }

@@ -1,73 +1,83 @@
 name: Publish
+
 on:
   workflow_dispatch:
     inputs:
       versionName:
-        description: 'Version Name'
+        description: 'Version Name (for example 1.0.0)'
         required: true
 
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
 jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+      - name: Run JVM, Android host, JS and Wasm tests and the ABI check
+        run: |
+          export CHROME_BIN="$(command -v google-chrome)"
+          xvfb-run -a ./gradlew \
+            :kswatch:jvmTest :kswatch-datastore:jvmTest \
+            :kswatch:testAndroidHostTest \
+            :kswatch:jsNodeTest :kswatch:wasmJsBrowserTest \
+            checkKotlinAbi
+
   publish:
     name: Publish
-    runs-on: macos-latest # Using macOS runner for Apple platform builds
-
+    needs: verify
+    runs-on: macos-latest # Apple publications need a macOS host
+    permissions:
+      contents: write
+    env:
+      VERSION_NAME: ${{ github.event.inputs.versionName }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v3
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v3
+      - uses: actions/checkout@v4
         with:
-          java-version: '17'
-          distribution: 'adopt'
+          fetch-depth: 0
 
-      - name: Setup Xcode
-        uses: maxim-lobanov/setup-xcode@v1
-        with:
-          xcode-version: latest-stable
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: '18'
-      - name: Verify Node.js Setup
+      - name: Validate the version and check that the tag is free
         run: |
-          node --version
-                npm --version
-                echo "Node.js modules directory:"
-                ls -la ./kswatch/build/js/node_modules || true
+          if ! printf '%s' "$VERSION_NAME" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.]+)?$'; then
+            echo "Invalid version name: $VERSION_NAME" >&2
+            exit 1
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/$VERSION_NAME" >/dev/null; then
+            echo "Tag $VERSION_NAME already exists" >&2
+            exit 1
+          fi
 
-      - name: Grant Permission to Execute Gradle
-        run: chmod +x gradlew
-
-      - name: Build Android
-        uses: gradle/gradle-build-action@v2
+      - uses: actions/setup-java@v4
         with:
-          arguments: assemble
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
 
-      - name: Build iOS
-        run: ./gradlew iosArm64MainKlibrary iosSimulatorArm64MainKlibrary
+      - name: Apple tests and ABI check
+        run: ./gradlew :kswatch:macosArm64Test :kswatch:iosSimulatorArm64Test checkKotlinAbi
 
-      - name: Build macOS
-        run: ./gradlew macosArm64MainKlibrary
-
-      - name: Build JavaScript
+      - name: Build the release AAR
         run: |
-          echo "Building JavaScript..."
-          ./gradlew kswatch:jsPackageJson
-          ./gradlew kswatch:kotlinNodeJsSetup
-          ./gradlew kswatch:jsNodeProductionRun --stacktrace
-          echo "Verifying build output..."
-          ls -la ./kswatch/build/compileSync/js/main/productionExecutable/kswatch.js || true
+          ./gradlew :kswatch:bundleAndroidMainAar
+          test -f kswatch/build/outputs/aar/kswatch.aar
+          cp kswatch/build/outputs/aar/kswatch.aar "kswatch-$VERSION_NAME.aar"
 
-      - name: Build JVM
-        run: ./gradlew jvmJar
-
-      - name: Publish Library
-        run: |
-          echo "Publishing and Releasing library"
-          ./gradlew publish --no-configuration-cache
-          echo "Published and Released"
+      # Irreversible: Maven Central releases cannot be withdrawn. Everything that can fail runs before this step.
+      - name: Publish and release to Maven Central
+        run: ./gradlew publishAndReleaseToMavenCentral --no-configuration-cache
         env:
           ORG_GRADLE_PROJECT_VERSION_NAME: ${{ github.event.inputs.versionName }}
           ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.ORG_GRADLE_PROJECT_SIGNINGINMEMORYKEY }}
@@ -75,42 +85,14 @@ jobs:
           ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.ORG_GRADLE_PROJECT_MAVENCENTRALUSERNAME }}
           ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.ORG_GRADLE_PROJECT_MAVENCENTRALPASSWORD }}
 
-      - name: Create and push tag
+      # Central is already released here. If this step fails, finish the tag and release by hand; do not re-run the workflow.
+      - name: Tag and create a draft GitHub release
         run: |
-          git config --global user.email "mohammad.a.ihraiz@gmail.com"
-          git config --global user.name "$GITHUB_ACTOR"
-          git tag -a $TAG -m "Release v$TAG"
-          git push origin $TAG
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$VERSION_NAME" -m "Release $VERSION_NAME"
+          git push origin "refs/tags/$VERSION_NAME"
+          gh release create "$VERSION_NAME" "kswatch-$VERSION_NAME.aar" \
+            --verify-tag --draft --title "$VERSION_NAME" --generate-notes
         env:
-          TAG: ${{ github.event.inputs.versionName }}
-
-      - name: Create Release on GitHub
-        id: create_release
-        uses: actions/create-release@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          tag_name: ${{ github.event.inputs.versionName }}
-          release_name: ${{ github.event.inputs.versionName }}
-          draft: true
-          prerelease: false
-
-      - name: Upload Android Release
-        uses: actions/upload-release-asset@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          upload_url: ${{ steps.create_release.outputs.upload_url }}
-          asset_path: ./kswatch/build/outputs/aar/kswatch-release.aar
-          asset_name: kswatch-${{ github.event.inputs.versionName }}.aar
-          asset_content_type: application/zip
-
-      - name: Upload JavaScript Release
-        uses: actions/upload-release-asset@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          upload_url: ${{ steps.create_release.outputs.upload_url }}
-          asset_path: ./kswatch/build/compileSync/js/main/productionExecutable/kotlin/KSwatch-kswatch.js
-          asset_name: kswatch-${{ github.event.inputs.versionName }}.js
-          asset_content_type: application/javascript
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
