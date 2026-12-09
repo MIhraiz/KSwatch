@@ -1,0 +1,73 @@
+site_name: KSwatch
+site_description: Color pickers for Compose Multiplatform.
+site_url: https://mihraiz.github.io/KSwatch/
+repo_url: https://github.com/MIhraiz/KSwatch
+repo_name: MIhraiz/KSwatch
+edit_uri: ""
+copyright: Copyright 2024 Mohammed Alaa<br>Copyright 2026 Mohammad Ihraiz
+
+docs_dir: pages
+site_dir: site
+
+hooks:
+  - hooks.py
+
+theme:
+  name: material
+  logo: assets/logo/kswatch-symbol.svg
+  favicon: assets/logo/kswatch-symbol.svg
+  features:
+    - navigation.instant
+    - navigation.footer
+    - content.code.copy
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Pickers: pickers.md
+  - Styling: styling.md
+  - Recent colors: recent-colors.md
+  - Containers: containers.md
+  - Accessibility and keyboard: accessibility.md
+  - Localization: localization.md
+  - Extensions: extensions.md
+  - Running the sample: sample.md
+  - Migration from Color-Picker-KMP: migration.md
+  - License: license.md
+  - Live demo: https://mihraiz.github.io/KSwatch/demo/
+  - API reference: https://mihraiz.github.io/KSwatch/api/
+
+validation:
+  links:
+    absolute_links: warn
+    unrecognized_links: warn
+    anchors: warn
+
+extra:
+  generator: false

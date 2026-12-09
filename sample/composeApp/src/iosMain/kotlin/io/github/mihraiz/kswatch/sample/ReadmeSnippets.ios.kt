@@ -7,7 +7,7 @@ import platform.Foundation.NSDocumentDirectory
 import platform.Foundation.NSFileManager
 import platform.Foundation.NSUserDomainMask
 
-// The iOS block of the README's Persistence section, compiled as written.
+// The iOS block of the Persistence section in documentation/pages/recent-colors.md, compiled as written.
 
 @OptIn(ExperimentalForeignApi::class)
 fun createAppleDataStore(): DataStore<Preferences> = createRecentColorsDataStore {

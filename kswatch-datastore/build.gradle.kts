@@ -23,6 +23,15 @@ kotlin {
     iosSimulatorArm64()
     macosArm64()
 
+    js(IR) {
+        nodejs()
+    }
+
+    @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
+    wasmJs {
+        browser()
+    }
+
     applyDefaultHierarchyTemplate()
     sourceSets {
         val commonMain by getting {
