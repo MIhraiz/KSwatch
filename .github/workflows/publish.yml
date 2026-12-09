@@ -38,7 +38,7 @@ jobs:
   publish:
     name: Publish
     needs: verify
-    runs-on: macos-latest # Apple publications need a macOS host
+    runs-on: macos-15 # Apple publications need a macOS host
     permissions:
       contents: write
     env:
