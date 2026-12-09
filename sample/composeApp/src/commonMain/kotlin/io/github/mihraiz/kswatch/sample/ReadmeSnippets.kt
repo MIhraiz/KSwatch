@@ -47,7 +47,7 @@ import io.github.mihraiz.kswatch.rememberColorPickerState
 import io.github.mihraiz.kswatch.rememberRecentColorsState
 import okio.Path.Companion.toPath
 
-// Every block of the README, compiled as written.
+// Every code block of the guide in documentation/pages, compiled as written.
 
 @Composable
 private fun quickStart() {

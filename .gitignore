@@ -15,3 +15,5 @@ Pods/
 *.jks
 *yarn.lock
 node_modules/
+documentation/site/
+__pycache__/

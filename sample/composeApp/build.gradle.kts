@@ -27,6 +27,16 @@ kotlin {
             isStatic = true
         }
     }
+    @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
+    wasmJs {
+        outputModuleName = "kswatch-sample"
+        browser {
+            commonWebpackConfig {
+                outputFileName = "kswatch-sample.js"
+            }
+        }
+        binaries.executable()
+    }
     applyDefaultHierarchyTemplate()
 
     sourceSets {
