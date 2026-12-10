@@ -27,7 +27,7 @@ jobs:
             os: ubuntu-latest
             run: CHROME_BIN="$(command -v google-chrome)" ./gradlew :kswatch:jsNodeTest :kswatch:wasmJsBrowserTest
           - name: apple
-            os: macos-15
+            os: macos-latest
             run: ./gradlew :kswatch:macosArm64Test :kswatch:iosSimulatorArm64Test :kswatch:compileKotlinIosArm64 :kswatch:compileKotlinIosSimulatorArm64 :kswatch:compileKotlinMacosArm64 :kswatch-datastore:compileKotlinIosArm64 :kswatch-datastore:compileKotlinIosSimulatorArm64 :kswatch-datastore:compileKotlinMacosArm64 :sample:composeApp:compileKotlinIosSimulatorArm64 checkKotlinAbi
           - name: docs
             os: ubuntu-latest
