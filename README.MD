@@ -19,7 +19,7 @@ container, palettes and recent colors, on Android, JVM (desktop), iOS, macOS, JS
 
 # Download
 
-Publishing to Maven Central is coming soon; until then the coordinates below are the planned ones. Add them to the
+Both modules are published to Maven Central. Add them to the
 `commonMain` dependencies of a multiplatform module, or to the dependencies of a single-platform module:
 
 ```kotlin
