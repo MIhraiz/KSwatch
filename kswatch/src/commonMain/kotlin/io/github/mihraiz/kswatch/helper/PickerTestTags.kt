@@ -11,5 +11,6 @@ internal object PickerTestTags {
     const val Recents = "kswatch_recents"
     const val PreviewSwatch = "kswatch_preview"
     const val Hex = "kswatch_hex"
+    const val HexError = "kswatch_hex_error"
     const val Confirm = "kswatch_confirm"
 }

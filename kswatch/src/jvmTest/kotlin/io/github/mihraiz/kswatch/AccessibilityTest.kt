@@ -30,6 +30,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasContentDescription
@@ -357,6 +358,7 @@ class AccessibilityTest {
     fun labelsAreThreaded() {
         val labels = ColorPickerDefaults.labels(
             hue = "H", saturation = "S", brightness = "B", alpha = "A", colorArea = "C", selectedColor = "P",
+            hexField = "F",
             describeColor = { "named" },
         )
         class Row(val expected: List<String>, val picker: @Composable (ColorPickerState, RecentColorsState) -> Unit)
@@ -383,6 +385,8 @@ class AccessibilityTest {
             for (description in expected) {
                 onNodeWithContentDescription(description).assertExistsWithMessage("$name: no node \"$description\"")
             }
+            // The label of the text field names it.
+            onNodeWithTag(PickerTestTags.Hex).assertTextContains("F")
             onNodeWithTag("${PickerTestTags.Palette}_0").assert(hasContentDescription("named"))
             onNodeWithTag("${PickerTestTags.Recents}_0").assert(hasContentDescription("named"))
         }

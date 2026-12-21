@@ -6,10 +6,10 @@ Both modules are published to Maven Central. Add them to the
 `commonMain` dependencies of a multiplatform module, or to the dependencies of a single-platform module:
 
 ```kotlin
-implementation("io.github.mihraiz:kswatch:1.0.0")
+implementation("io.github.mihraiz:kswatch:1.1.0")
 
 // optional: DataStore backed recent colors
-implementation("io.github.mihraiz:kswatch-datastore:1.0.0")
+implementation("io.github.mihraiz:kswatch-datastore:1.1.0")
 ```
 
 | Module | What it contains | Targets |
@@ -19,8 +19,8 @@ implementation("io.github.mihraiz:kswatch-datastore:1.0.0")
 
 Requirements:
 
-- Version 1.0.0 is built with Kotlin 2.4.10 and Compose Multiplatform 1.11.1. Use these versions or newer in your project.
-- Android: `minSdk` 29 or higher.
+- Version 1.1.0 is built with Kotlin 2.5.0, Compose Multiplatform 1.13.0 and Material 3 1.13.0. Use these versions or newer in your project.
+- Android: `minSdk` 29 or higher, `compileSdk` 37.1 or higher, and Android Gradle Plugin 9.1.0 or newer.
 - JVM: Java 11 or newer.
 - `kswatch` brings Compose runtime, UI and Material 3 with it, because their types appear in its API. The pickers and the
   containers take their default colors and text styles from `MaterialTheme`.

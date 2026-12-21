@@ -19,8 +19,11 @@ public sealed interface ColorPickerStyle {
     /** Styling for the palette and recent-colors rows. */
     public val swatchRow: SwatchRowStyle
 
-    /** Text style of the hex readout in the preview row. */
+    /** Font of the hex code field in the preview row. A color in it wins over [HexFieldStyle.colors]. */
     public val hexTextStyle: TextStyle
+
+    /** Appearance of the hex code field in the preview row. */
+    public val hexField: HexFieldStyle
 }
 
 /**
@@ -40,6 +43,7 @@ public class ClassicColorPickerStyle internal constructor(
     public val slideBar: SlideBarStyle,
     override val swatchRow: SwatchRowStyle,
     override val hexTextStyle: TextStyle,
+    override val hexField: HexFieldStyle,
 ) : ColorPickerStyle {
     /** Returns a copy with the given properties replaced. */
     public fun copy(
@@ -49,6 +53,7 @@ public class ClassicColorPickerStyle internal constructor(
         slideBar: SlideBarStyle = this.slideBar,
         swatchRow: SwatchRowStyle = this.swatchRow,
         hexTextStyle: TextStyle = this.hexTextStyle,
+        hexField: HexFieldStyle = this.hexField,
     ): ClassicColorPickerStyle = ClassicColorPickerStyle(
         pickerSize = pickerSize,
         pickerShape = pickerShape,
@@ -56,6 +61,25 @@ public class ClassicColorPickerStyle internal constructor(
         slideBar = slideBar,
         swatchRow = swatchRow,
         hexTextStyle = hexTextStyle,
+        hexField = hexField,
+    )
+
+    @Deprecated("Signature of 1.0.0, kept for binary compatibility.", level = DeprecationLevel.HIDDEN)
+    public fun copy(
+        pickerSize: Dp = this.pickerSize,
+        pickerShape: Shape = this.pickerShape,
+        selectorColor: Color = this.selectorColor,
+        slideBar: SlideBarStyle = this.slideBar,
+        swatchRow: SwatchRowStyle = this.swatchRow,
+        hexTextStyle: TextStyle = this.hexTextStyle,
+    ): ClassicColorPickerStyle = copy(
+        pickerSize = pickerSize,
+        pickerShape = pickerShape,
+        selectorColor = selectorColor,
+        slideBar = slideBar,
+        swatchRow = swatchRow,
+        hexTextStyle = hexTextStyle,
+        hexField = hexField,
     )
 
     override fun equals(other: Any?): Boolean {
@@ -66,7 +90,8 @@ public class ClassicColorPickerStyle internal constructor(
             selectorColor == other.selectorColor &&
             slideBar == other.slideBar &&
             swatchRow == other.swatchRow &&
-            hexTextStyle == other.hexTextStyle
+            hexTextStyle == other.hexTextStyle &&
+            hexField == other.hexField
     }
 
     override fun hashCode(): Int {
@@ -76,12 +101,13 @@ public class ClassicColorPickerStyle internal constructor(
         result = 31 * result + slideBar.hashCode()
         result = 31 * result + swatchRow.hashCode()
         result = 31 * result + hexTextStyle.hashCode()
+        result = 31 * result + hexField.hashCode()
         return result
     }
 
     override fun toString(): String =
         "ClassicColorPickerStyle(pickerSize=$pickerSize, pickerShape=$pickerShape, selectorColor=$selectorColor, " +
-            "slideBar=$slideBar, swatchRow=$swatchRow, hexTextStyle=$hexTextStyle)"
+            "slideBar=$slideBar, swatchRow=$swatchRow, hexTextStyle=$hexTextStyle, hexField=$hexField)"
 }
 
 /**
@@ -99,6 +125,7 @@ public class CircleColorPickerStyle internal constructor(
     public val slideBar: SlideBarStyle,
     override val swatchRow: SwatchRowStyle,
     override val hexTextStyle: TextStyle,
+    override val hexField: HexFieldStyle,
 ) : ColorPickerStyle {
     /** Returns a copy with the given properties replaced. */
     public fun copy(
@@ -107,12 +134,30 @@ public class CircleColorPickerStyle internal constructor(
         slideBar: SlideBarStyle = this.slideBar,
         swatchRow: SwatchRowStyle = this.swatchRow,
         hexTextStyle: TextStyle = this.hexTextStyle,
+        hexField: HexFieldStyle = this.hexField,
     ): CircleColorPickerStyle = CircleColorPickerStyle(
         pickerSize = pickerSize,
         selectorColor = selectorColor,
         slideBar = slideBar,
         swatchRow = swatchRow,
         hexTextStyle = hexTextStyle,
+        hexField = hexField,
+    )
+
+    @Deprecated("Signature of 1.0.0, kept for binary compatibility.", level = DeprecationLevel.HIDDEN)
+    public fun copy(
+        pickerSize: Dp = this.pickerSize,
+        selectorColor: Color = this.selectorColor,
+        slideBar: SlideBarStyle = this.slideBar,
+        swatchRow: SwatchRowStyle = this.swatchRow,
+        hexTextStyle: TextStyle = this.hexTextStyle,
+    ): CircleColorPickerStyle = copy(
+        pickerSize = pickerSize,
+        selectorColor = selectorColor,
+        slideBar = slideBar,
+        swatchRow = swatchRow,
+        hexTextStyle = hexTextStyle,
+        hexField = hexField,
     )
 
     override fun equals(other: Any?): Boolean {
@@ -122,7 +167,8 @@ public class CircleColorPickerStyle internal constructor(
             selectorColor == other.selectorColor &&
             slideBar == other.slideBar &&
             swatchRow == other.swatchRow &&
-            hexTextStyle == other.hexTextStyle
+            hexTextStyle == other.hexTextStyle &&
+            hexField == other.hexField
     }
 
     override fun hashCode(): Int {
@@ -131,12 +177,13 @@ public class CircleColorPickerStyle internal constructor(
         result = 31 * result + slideBar.hashCode()
         result = 31 * result + swatchRow.hashCode()
         result = 31 * result + hexTextStyle.hashCode()
+        result = 31 * result + hexField.hashCode()
         return result
     }
 
     override fun toString(): String =
         "CircleColorPickerStyle(pickerSize=$pickerSize, selectorColor=$selectorColor, slideBar=$slideBar, " +
-            "swatchRow=$swatchRow, hexTextStyle=$hexTextStyle)"
+            "swatchRow=$swatchRow, hexTextStyle=$hexTextStyle, hexField=$hexField)"
 }
 
 /**
@@ -159,6 +206,7 @@ public class RingColorPickerStyle internal constructor(
     public val slideBar: SlideBarStyle,
     override val swatchRow: SwatchRowStyle,
     override val hexTextStyle: TextStyle,
+    override val hexField: HexFieldStyle,
 ) : ColorPickerStyle {
     /** Returns a copy with the given properties replaced. */
     public fun copy(
@@ -169,6 +217,7 @@ public class RingColorPickerStyle internal constructor(
         slideBar: SlideBarStyle = this.slideBar,
         swatchRow: SwatchRowStyle = this.swatchRow,
         hexTextStyle: TextStyle = this.hexTextStyle,
+        hexField: HexFieldStyle = this.hexField,
     ): RingColorPickerStyle = RingColorPickerStyle(
         pickerSize = pickerSize,
         ringWidth = ringWidth,
@@ -177,6 +226,27 @@ public class RingColorPickerStyle internal constructor(
         slideBar = slideBar,
         swatchRow = swatchRow,
         hexTextStyle = hexTextStyle,
+        hexField = hexField,
+    )
+
+    @Deprecated("Signature of 1.0.0, kept for binary compatibility.", level = DeprecationLevel.HIDDEN)
+    public fun copy(
+        pickerSize: Dp = this.pickerSize,
+        ringWidth: Dp = this.ringWidth,
+        previewRadius: Dp = this.previewRadius,
+        selectorColor: Color = this.selectorColor,
+        slideBar: SlideBarStyle = this.slideBar,
+        swatchRow: SwatchRowStyle = this.swatchRow,
+        hexTextStyle: TextStyle = this.hexTextStyle,
+    ): RingColorPickerStyle = copy(
+        pickerSize = pickerSize,
+        ringWidth = ringWidth,
+        previewRadius = previewRadius,
+        selectorColor = selectorColor,
+        slideBar = slideBar,
+        swatchRow = swatchRow,
+        hexTextStyle = hexTextStyle,
+        hexField = hexField,
     )
 
     override fun equals(other: Any?): Boolean {
@@ -188,7 +258,8 @@ public class RingColorPickerStyle internal constructor(
             selectorColor == other.selectorColor &&
             slideBar == other.slideBar &&
             swatchRow == other.swatchRow &&
-            hexTextStyle == other.hexTextStyle
+            hexTextStyle == other.hexTextStyle &&
+            hexField == other.hexField
     }
 
     override fun hashCode(): Int {
@@ -199,13 +270,14 @@ public class RingColorPickerStyle internal constructor(
         result = 31 * result + slideBar.hashCode()
         result = 31 * result + swatchRow.hashCode()
         result = 31 * result + hexTextStyle.hashCode()
+        result = 31 * result + hexField.hashCode()
         return result
     }
 
     override fun toString(): String =
         "RingColorPickerStyle(pickerSize=$pickerSize, ringWidth=$ringWidth, previewRadius=$previewRadius, " +
             "selectorColor=$selectorColor, slideBar=$slideBar, swatchRow=$swatchRow, " +
-            "hexTextStyle=$hexTextStyle)"
+            "hexTextStyle=$hexTextStyle, hexField=$hexField)"
 }
 
 /**
@@ -222,6 +294,7 @@ public class SimpleRingColorPickerStyle internal constructor(
     public val colorWidth: Dp,
     override val swatchRow: SwatchRowStyle,
     override val hexTextStyle: TextStyle,
+    override val hexField: HexFieldStyle,
 ) : ColorPickerStyle {
     /** Returns a copy with the given properties replaced. */
     public fun copy(
@@ -229,11 +302,27 @@ public class SimpleRingColorPickerStyle internal constructor(
         colorWidth: Dp = this.colorWidth,
         swatchRow: SwatchRowStyle = this.swatchRow,
         hexTextStyle: TextStyle = this.hexTextStyle,
+        hexField: HexFieldStyle = this.hexField,
     ): SimpleRingColorPickerStyle = SimpleRingColorPickerStyle(
         pickerSize = pickerSize,
         colorWidth = colorWidth,
         swatchRow = swatchRow,
         hexTextStyle = hexTextStyle,
+        hexField = hexField,
+    )
+
+    @Deprecated("Signature of 1.0.0, kept for binary compatibility.", level = DeprecationLevel.HIDDEN)
+    public fun copy(
+        pickerSize: Dp = this.pickerSize,
+        colorWidth: Dp = this.colorWidth,
+        swatchRow: SwatchRowStyle = this.swatchRow,
+        hexTextStyle: TextStyle = this.hexTextStyle,
+    ): SimpleRingColorPickerStyle = copy(
+        pickerSize = pickerSize,
+        colorWidth = colorWidth,
+        swatchRow = swatchRow,
+        hexTextStyle = hexTextStyle,
+        hexField = hexField,
     )
 
     override fun equals(other: Any?): Boolean {
@@ -242,7 +331,8 @@ public class SimpleRingColorPickerStyle internal constructor(
         return pickerSize == other.pickerSize &&
             colorWidth == other.colorWidth &&
             swatchRow == other.swatchRow &&
-            hexTextStyle == other.hexTextStyle
+            hexTextStyle == other.hexTextStyle &&
+            hexField == other.hexField
     }
 
     override fun hashCode(): Int {
@@ -250,10 +340,11 @@ public class SimpleRingColorPickerStyle internal constructor(
         result = 31 * result + colorWidth.hashCode()
         result = 31 * result + swatchRow.hashCode()
         result = 31 * result + hexTextStyle.hashCode()
+        result = 31 * result + hexField.hashCode()
         return result
     }
 
     override fun toString(): String =
         "SimpleRingColorPickerStyle(pickerSize=$pickerSize, colorWidth=$colorWidth, swatchRow=$swatchRow, " +
-            "hexTextStyle=$hexTextStyle)"
+            "hexTextStyle=$hexTextStyle, hexField=$hexField)"
 }

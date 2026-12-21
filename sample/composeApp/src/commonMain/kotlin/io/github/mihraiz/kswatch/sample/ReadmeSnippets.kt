@@ -2,6 +2,7 @@ package io.github.mihraiz.kswatch.sample
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.requiredWidth
@@ -9,11 +10,16 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextField
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -270,6 +276,58 @@ private fun containerDialogOptions() {
 }
 
 @Composable
+private fun hexFieldStyling() {
+    ClassicColorPicker(
+        style = ColorPickerDefaults.classicStyle(
+            hexTextStyle = MaterialTheme.typography.bodyLarge,
+            hexField = ColorPickerDefaults.hexFieldStyle(
+                shape = RoundedCornerShape(16.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = MaterialTheme.colorScheme.tertiary,
+                    focusedLabelColor = MaterialTheme.colorScheme.tertiary,
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                ),
+            ),
+        ),
+    )
+}
+
+@Composable
+private fun hexFieldSlot() {
+    ClassicColorPicker(
+        hexField = { hexState ->
+            TextField(
+                state = hexState.textFieldState,
+                label = { Text("Hex code") },
+                prefix = { Text("#") },
+                supportingText = { if (hexState.isError) Text("Enter 6 or 8 hex digits") },
+                isError = hexState.isError,
+                inputTransformation = hexState.inputTransformation,
+                keyboardOptions = hexState.keyboardOptions,
+                onKeyboardAction = hexState.onKeyboardAction,
+                lineLimits = TextFieldLineLimits.SingleLine,
+            )
+        },
+    )
+}
+
+@Composable
+private fun hexFieldWrapped() {
+    val style = ColorPickerDefaults.classicStyle()
+    ClassicColorPicker(
+        style = style,
+        hexField = { hexState ->
+            Column {
+                ColorPickerDefaults.HexField(state = hexState, style = style.hexField, textStyle = style.hexTextStyle)
+                TextButton(onClick = { hexState.textFieldState.setTextAndPlaceCursorAtEnd("ff2e8b57") }) {
+                    Text("Reset")
+                }
+            }
+        },
+    )
+}
+
+@Composable
 private fun accessibilityLabels() {
     val state = rememberColorPickerState()
     ClassicColorPicker(
@@ -283,6 +341,9 @@ private fun accessibilityLabels() {
             selectedColor = "Gewählte Farbe",
             increase = { channel -> "$channel erhöhen" },
             decrease = { channel -> "$channel verringern" },
+            hexField = "Hex-Code",
+            hexPlaceholder = "AARRGGBB",
+            hexError = "6 oder 8 Hex-Ziffern eingeben",
         ),
     )
 }

@@ -46,7 +46,7 @@ class StyleClassesUiTest {
     @Test
     fun styleClassesHaveNoComponentFunctions() {
         val classes = listOf(
-            SlideBarStyle::class, SwatchRowStyle::class, ClassicColorPickerStyle::class,
+            SlideBarStyle::class, SwatchRowStyle::class, HexFieldStyle::class, ClassicColorPickerStyle::class,
             CircleColorPickerStyle::class, RingColorPickerStyle::class, SimpleRingColorPickerStyle::class,
         )
         for (kClass in classes) {

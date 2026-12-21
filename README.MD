@@ -23,10 +23,10 @@ Both modules are published to Maven Central. Add them to the
 `commonMain` dependencies of a multiplatform module, or to the dependencies of a single-platform module:
 
 ```kotlin
-implementation("io.github.mihraiz:kswatch:1.0.0")
+implementation("io.github.mihraiz:kswatch:1.1.0")
 
 // optional: DataStore backed recent colors
-implementation("io.github.mihraiz:kswatch-datastore:1.0.0")
+implementation("io.github.mihraiz:kswatch-datastore:1.1.0")
 ```
 
 Targets and requirements are in [Getting started](https://mihraiz.github.io/KSwatch/getting-started/), and DataStore setup

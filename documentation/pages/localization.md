@@ -1,7 +1,8 @@
 # Localization
 
-The pickers show only three texts on screen, and each is a parameter of the picker: `paletteLabel` (default `"Colors"`),
-`recentColorsLabel` (default `"Recent"`) and `confirmLabel` (default `"Select"`). The hex code is not translated.
+The pickers show six texts on screen. Three are parameters of the picker: `paletteLabel` (default `"Colors"`),
+`recentColorsLabel` (default `"Recent"`) and `confirmLabel` (default `"Select"`). The other three belong to the hex field and
+come from `labels`, described below: `hexField`, `hexPlaceholder` and `hexError`. The hex code is not translated.
 
 ```kotlin
 ClassicColorPicker(
@@ -14,7 +15,8 @@ ClassicColorPicker(
 )
 ```
 
-Everything else an accessibility service reads comes from `labels`, a `ColorPickerLabels`. None of it is shown on screen.
+Everything else an accessibility service reads comes from `labels`, a `ColorPickerLabels`. Only the three texts of the
+hex field are also shown on screen.
 The palette and recent colors headings are read as headings, and the confirm button with its `confirmLabel`.
 
 | Label | Default | Read for |
@@ -27,6 +29,9 @@ The palette and recent colors headings are read as headings, and the confirm but
 | `selectedColor` | `"Selected color"` | The preview swatch. |
 | `increase` | `"Increase <channel>"` | The actions that increase a channel, given the channel's name. |
 | `decrease` | `"Decrease <channel>"` | The actions that decrease a channel, given the channel's name. |
+| `hexField` | `"Hex code"` | The hex code field; also shown as its label. An empty string leaves the field without a label and a name. |
+| `hexPlaceholder` | `"AARRGGBB"` | The hex code field while it has the focus and is empty; also shown as its placeholder. An empty string hides it. |
+| `hexError` | `"Enter 6 or 8 hex digits"` | The hex code field in its error state; also shown as the message below it. With an empty string, no message is shown and Material's own error text is read. |
 | `describeColor` | `"#"` + hex code | The state of the color area, and every swatch. |
 
 The defaults are English; pass your own strings to localize:
@@ -44,6 +49,9 @@ ClassicColorPicker(
         selectedColor = "Gewählte Farbe",
         increase = { channel -> "$channel erhöhen" },
         decrease = { channel -> "$channel verringern" },
+        hexField = "Hex-Code",
+        hexPlaceholder = "AARRGGBB",
+        hexError = "6 oder 8 Hex-Ziffern eingeben",
     ),
 )
 ```
