@@ -5,9 +5,14 @@ import androidx.compose.ui.geometry.lerp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PixelMap
 import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.TouchInjectionScope
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.text.AnnotatedString
 import io.github.mihraiz.kswatch.ext.argb
 import io.github.mihraiz.kswatch.ext.toHex
 import kotlin.math.abs
@@ -45,3 +50,8 @@ internal fun PixelMap.hasBarThumbAt(progress: Float, color: Color = Color.Magent
     val h = height.toFloat()
     return pixelIs(h / 2 + (width - h) * progress, h / 2, color)
 }
+
+/** The field shows the fixed prefix and exactly these editable digits. */
+internal fun SemanticsNodeInteraction.assertHexDigits(digits: String): SemanticsNodeInteraction =
+    assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText, AnnotatedString(digits)))
+        .assertTextContains("#")

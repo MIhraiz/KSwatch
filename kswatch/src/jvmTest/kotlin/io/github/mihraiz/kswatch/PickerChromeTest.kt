@@ -8,7 +8,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -188,7 +187,7 @@ class PickerChromeTest {
             assertEquals(palette[1], state.color, name)
             assertEquals(listOf(palette[1]), changed, name)
             assertEquals(1, finished, name)
-            onNodeWithTag(PickerTestTags.Hex).assertTextEquals("#802e8b57")
+            onNodeWithTag(PickerTestTags.Hex).assertHexDigits("802e8b57")
         }
         runComposeUiTest {
             val state = ColorPickerState(seed)
@@ -278,6 +277,8 @@ class PickerChromeTest {
 
         val measured = mutableMapOf<String, List<Box4>>()
         val confirmWidths = mutableMapOf<String, Float>()
+        val hexWidths = mutableMapOf<String, Float>()
+        val stretched = setOf(PickerTestTags.Hex, PickerTestTags.Confirm)
         forEachVariant { name, variant ->
             val state = ColorPickerState(seed)
             val recents = newRecents(listOf(Color.Red, Color.Blue))
@@ -291,18 +292,22 @@ class PickerChromeTest {
             measured[name] = tags.map { tag ->
                 val b = onNodeWithTag(tag).getUnclippedBoundsInRoot()
                 Box4(
-                    width = if (tag == PickerTestTags.Confirm) 0f else (b.right - b.left).value,
+                    width = if (tag in stretched) 0f else (b.right - b.left).value,
                     height = (b.bottom - b.top).value,
                     left = (b.left - paletteLeft).value,
                 )
             }
             confirmWidths[name] = onNodeWithTag(PickerTestTags.Confirm).getUnclippedBoundsInRoot().width.value
-            onNodeWithTag(PickerTestTags.Hex).assertTextEquals("#ff2e8b57")
+            hexWidths[name] = onNodeWithTag(PickerTestTags.Hex).getUnclippedBoundsInRoot().width.value
+            onNodeWithTag(PickerTestTags.Hex).assertHexDigits("ff2e8b57")
         }
         val reference = measured.getValue("classic")
         for ((name, list) in measured) assertEquals(reference, list, name)
         assertEquals(200f, confirmWidths.getValue("classic"))
         assertEquals(280f, confirmWidths.getValue("simpleRing"))
+        // The field takes what the 42 dp swatch and the 16 dp gap leave.
+        assertEquals(142f, hexWidths.getValue("classic"))
+        assertEquals(222f, hexWidths.getValue("simpleRing"))
     }
 
     @Test

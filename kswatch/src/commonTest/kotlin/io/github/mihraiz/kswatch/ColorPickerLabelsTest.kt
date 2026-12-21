@@ -16,6 +16,9 @@ class ColorPickerLabelsTest {
         assertEquals(a.hashCode(), b.hashCode())
         assertNotEquals(a, a.copy(hue = "x"))
         assertEquals(a.copy(hue = "x"), b.copy(hue = "x"))
+        assertNotEquals(a, a.copy(hexField = "x"))
+        assertNotEquals(a, a.copy(hexPlaceholder = "x"))
+        assertNotEquals(a, a.copy(hexError = "x"))
         assertNotEquals(a, a.copy(describeColor = { "named" }))
     }
 

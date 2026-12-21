@@ -5,6 +5,10 @@ range) that accessibility services can adjust. The color area of the classic, ci
 the selected color as its state and offers four actions that move a big step up and down on each axis. Swatches are buttons
 named after their color, and the section labels are headings.
 
+The hex code in the preview row is a Material 3 text field named by its label. One second after the last edit, a text that is
+not a complete code marks the field as invalid and the `hexError` label is announced, once. Keys pressed in the field edit its
+text and never move the picker. A field of your own in the `hexField` slot needs its own name and error.
+
 Focus arrives through Tab, a D-pad or an accessibility service, and the focused control shows a black and white ring. A key that
 cannot change the value is not consumed, so a D-pad can always leave a control.
 

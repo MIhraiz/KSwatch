@@ -260,8 +260,8 @@ class ResponsiveSizingTest {
             }
             waitForIdle()
             assertEquals(22.dp, heightOf(PickerTestTags.HueBar), "$w hue bar height")
-            assertEquals(50.dp, widthOf(PickerTestTags.PreviewSwatch), "$w preview width")
-            assertEquals(30.dp, heightOf(PickerTestTags.PreviewSwatch), "$w preview height")
+            assertEquals(42.dp, widthOf(PickerTestTags.PreviewSwatch), "$w preview width")
+            assertEquals(42.dp, heightOf(PickerTestTags.PreviewSwatch), "$w preview height")
             if (w == 360.dp) assertBarFocusRing(onNodeWithTag(PickerTestTags.HueBar), style.last(), state)
         }
     }

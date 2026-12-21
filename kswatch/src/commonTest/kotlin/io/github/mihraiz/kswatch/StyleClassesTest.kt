@@ -2,6 +2,8 @@ package io.github.mihraiz.kswatch
 
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.TextSelectionColors
+import androidx.compose.material3.TextFieldColors
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
@@ -29,6 +31,8 @@ class StyleClassesTest {
     private val otherSlideBar = slideBar.copy(height = 30.dp)
     private val otherSwatchRow = swatchRow.copy(size = 40.dp)
     private val otherText = TextStyle(fontSize = 20.sp)
+    private val hexField = HexFieldStyle(shape = CircleShape, colors = textFieldColors(Color.Gray))
+    private val otherHexField = hexField.copy(colors = textFieldColors(Color.Blue))
 
     /** One style class: a base, its getters, and one copy per getter with only that property changed. */
     private class Case<T : Any>(
@@ -64,6 +68,11 @@ class StyleClassesTest {
                 swatchRow.copy(borderWidth = 3.dp), swatchRow.copy(labelTextStyle = otherText),
             ),
         ),
+        Case(
+            "HexFieldStyle", hexField, { hexField.copy(colors = textFieldColors(Color.Gray)) },
+            listOf<(HexFieldStyle) -> Any?>({ it.shape }, { it.colors }),
+            listOf(hexField.copy(shape = RoundedCornerShape(2.dp)), otherHexField),
+        ),
         classic(),
         circle(),
         ring(),
@@ -73,18 +82,19 @@ class StyleClassesTest {
     private fun classic(): Case<ClassicColorPickerStyle> {
         val base = ClassicColorPickerStyle(
             pickerSize = 200.dp, pickerShape = CircleShape, selectorColor = Color.White,
-            slideBar = slideBar, swatchRow = swatchRow, hexTextStyle = hexText,
+            slideBar = slideBar, swatchRow = swatchRow, hexTextStyle = hexText, hexField = hexField,
         )
         return Case(
             "ClassicColorPickerStyle", base, { base.copy() },
             listOf<(ClassicColorPickerStyle) -> Any?>(
                 { it.pickerSize }, { it.pickerShape }, { it.selectorColor }, { it.slideBar },
-                { it.swatchRow }, { it.hexTextStyle },
+                { it.swatchRow }, { it.hexTextStyle }, { it.hexField },
             ),
             listOf(
                 base.copy(pickerSize = 240.dp), base.copy(pickerShape = RoundedCornerShape(2.dp)),
                 base.copy(selectorColor = Color.Red), base.copy(slideBar = otherSlideBar),
                 base.copy(swatchRow = otherSwatchRow), base.copy(hexTextStyle = otherText),
+                base.copy(hexField = otherHexField),
             ),
         )
     }
@@ -92,17 +102,18 @@ class StyleClassesTest {
     private fun circle(): Case<CircleColorPickerStyle> {
         val base = CircleColorPickerStyle(
             pickerSize = 200.dp, selectorColor = Color.White, slideBar = slideBar, swatchRow = swatchRow,
-            hexTextStyle = hexText,
+            hexTextStyle = hexText, hexField = hexField,
         )
         return Case(
             "CircleColorPickerStyle", base, { base.copy() },
             listOf<(CircleColorPickerStyle) -> Any?>(
-                { it.pickerSize }, { it.selectorColor }, { it.slideBar }, { it.swatchRow }, { it.hexTextStyle },
+                { it.pickerSize }, { it.selectorColor }, { it.slideBar }, { it.swatchRow }, { it.hexTextStyle }, { it.hexField },
             ),
             listOf(
                 base.copy(pickerSize = 240.dp), base.copy(selectorColor = Color.Red),
                 base.copy(slideBar = otherSlideBar), base.copy(swatchRow = otherSwatchRow),
                 base.copy(hexTextStyle = otherText),
+                base.copy(hexField = otherHexField),
             ),
         )
     }
@@ -110,34 +121,36 @@ class StyleClassesTest {
     private fun ring(): Case<RingColorPickerStyle> {
         val base = RingColorPickerStyle(
             pickerSize = 200.dp, ringWidth = 20.dp, previewRadius = 40.dp, selectorColor = Color.White,
-            slideBar = slideBar, swatchRow = swatchRow, hexTextStyle = hexText,
+            slideBar = slideBar, swatchRow = swatchRow, hexTextStyle = hexText, hexField = hexField,
         )
         return Case(
             "RingColorPickerStyle", base, { base.copy() },
             listOf<(RingColorPickerStyle) -> Any?>(
                 { it.pickerSize }, { it.ringWidth }, { it.previewRadius }, { it.selectorColor },
-                { it.slideBar }, { it.swatchRow }, { it.hexTextStyle },
+                { it.slideBar }, { it.swatchRow }, { it.hexTextStyle }, { it.hexField },
             ),
             listOf(
                 base.copy(pickerSize = 240.dp), base.copy(ringWidth = 30.dp), base.copy(previewRadius = 50.dp),
                 base.copy(selectorColor = Color.Red), base.copy(slideBar = otherSlideBar),
                 base.copy(swatchRow = otherSwatchRow), base.copy(hexTextStyle = otherText),
+                base.copy(hexField = otherHexField),
             ),
         )
     }
 
     private fun simpleRing(): Case<SimpleRingColorPickerStyle> {
         val base = SimpleRingColorPickerStyle(
-            pickerSize = 200.dp, colorWidth = 20.dp, swatchRow = swatchRow, hexTextStyle = hexText,
+            pickerSize = 200.dp, colorWidth = 20.dp, swatchRow = swatchRow, hexTextStyle = hexText, hexField = hexField,
         )
         return Case(
             "SimpleRingColorPickerStyle", base, { base.copy() },
             listOf<(SimpleRingColorPickerStyle) -> Any?>(
-                { it.pickerSize }, { it.colorWidth }, { it.swatchRow }, { it.hexTextStyle },
+                { it.pickerSize }, { it.colorWidth }, { it.swatchRow }, { it.hexTextStyle }, { it.hexField },
             ),
             listOf(
                 base.copy(pickerSize = 240.dp), base.copy(colorWidth = 30.dp),
                 base.copy(swatchRow = otherSwatchRow), base.copy(hexTextStyle = otherText),
+                base.copy(hexField = otherHexField),
             ),
         )
     }
@@ -187,3 +200,50 @@ class StyleClassesTest {
         assertTrue(slideBar.toString().contains("height=22"), slideBar.toString())
     }
 }
+
+/** Every color set to [color]; the factories of Material need a composition. */
+private fun textFieldColors(color: Color) = TextFieldColors(
+    focusedTextColor = color,
+    unfocusedTextColor = color,
+    disabledTextColor = color,
+    errorTextColor = color,
+    focusedContainerColor = color,
+    unfocusedContainerColor = color,
+    disabledContainerColor = color,
+    errorContainerColor = color,
+    cursorColor = color,
+    errorCursorColor = color,
+    textSelectionColors = TextSelectionColors(color, color),
+    focusedIndicatorColor = color,
+    unfocusedIndicatorColor = color,
+    disabledIndicatorColor = color,
+    errorIndicatorColor = color,
+    focusedLeadingIconColor = color,
+    unfocusedLeadingIconColor = color,
+    disabledLeadingIconColor = color,
+    errorLeadingIconColor = color,
+    focusedTrailingIconColor = color,
+    unfocusedTrailingIconColor = color,
+    disabledTrailingIconColor = color,
+    errorTrailingIconColor = color,
+    focusedLabelColor = color,
+    unfocusedLabelColor = color,
+    disabledLabelColor = color,
+    errorLabelColor = color,
+    focusedPlaceholderColor = color,
+    unfocusedPlaceholderColor = color,
+    disabledPlaceholderColor = color,
+    errorPlaceholderColor = color,
+    focusedSupportingTextColor = color,
+    unfocusedSupportingTextColor = color,
+    disabledSupportingTextColor = color,
+    errorSupportingTextColor = color,
+    focusedPrefixColor = color,
+    unfocusedPrefixColor = color,
+    disabledPrefixColor = color,
+    errorPrefixColor = color,
+    focusedSuffixColor = color,
+    unfocusedSuffixColor = color,
+    disabledSuffixColor = color,
+    errorSuffixColor = color,
+)

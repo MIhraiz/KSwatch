@@ -45,7 +45,8 @@ All style attributes and their defaults:
 | `classicStyle`, `circleStyle`, `ringStyle` | `selectorColor` | white | Ring color of the round selector. |
 | | `slideBar` | `slideBarStyle()` | Style of the bars below the picker. |
 | all four | `swatchRow` | `swatchRowStyle()` | Style of the palette and recent colors rows. |
-| | `hexTextStyle` | `MaterialTheme.typography.bodyMedium` in a monospace font | Text style of the hex code in the preview row. |
+| | `hexTextStyle` | `MaterialTheme.typography.bodyMedium` in a monospace font | Font of the hex code. A color in it wins over the text colors of `hexFieldStyle`. |
+| | `hexField` | `hexFieldStyle()` | Style of the hex code field in the preview row. |
 | `slideBarStyle` | `thumbColor` | white | Fill of the draggable thumb. |
 | | `thumbRadius` | 6 dp | Radius of the thumb. |
 | | `height` | 22 dp | Height of a bar. |
@@ -58,10 +59,35 @@ All style attributes and their defaults:
 | | `borderColor` | `MaterialTheme.colorScheme.outlineVariant` | Outline of a swatch and of the preview swatch. |
 | | `borderWidth` | 1 dp | Width of that outline. |
 | | `labelTextStyle` | `MaterialTheme.typography.labelMedium` | Text style of the "Colors" and "Recent" headings. |
+| `hexFieldStyle` | `shape` | `OutlinedTextFieldDefaults.shape` | Shape of the outline. |
+| | `colors` | `OutlinedTextFieldDefaults.colors()` | Colors of the outline, background, text, label, placeholder, `#`, message and cursor, each per state. |
 
 The simple ring has no bars and no round selector, so its style has no `selectorColor` and no `slideBar`. All four style
-types implement the sealed interface `ColorPickerStyle`, which exposes the two shared attributes `swatchRow` and
-`hexTextStyle`.
+types implement the sealed interface `ColorPickerStyle`, which exposes the shared attributes `swatchRow`,
+`hexTextStyle` and `hexField`.
+
+## Hex field
+
+The [hex field](pickers.md#hex-field) is a Material 3 `OutlinedTextField`. Its font comes from `hexTextStyle`, its shape and colors
+from `hexField`:
+
+```kotlin
+ClassicColorPicker(
+    style = ColorPickerDefaults.classicStyle(
+        hexTextStyle = MaterialTheme.typography.bodyLarge,
+        hexField = ColorPickerDefaults.hexFieldStyle(
+            shape = RoundedCornerShape(16.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = MaterialTheme.colorScheme.tertiary,
+                focusedLabelColor = MaterialTheme.colorScheme.tertiary,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            ),
+        ),
+    ),
+)
+```
+
+For anything more, such as a different kind of text field, see [Your own hex field](pickers.md#your-own-hex-field).
 
 ## Sizing
 
@@ -80,4 +106,4 @@ RingColorPicker(modifier = Modifier.width(320.dp))
 ```
 
 Ring width, preview radius and track width are given for `pickerSize` and scale with the picker; bars, selector, swatches, the
-preview swatch and text keep their size.
+preview swatch and text keep their size. The hex field takes the width next to the preview swatch.
