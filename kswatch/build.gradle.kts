@@ -20,7 +20,9 @@ kotlin {
     jvmToolchain(11)
     android {
         namespace = "io.github.mihraiz.kswatch"
-        compileSdk = 37
+        compileSdk {
+            version = release(37) { minorApiLevel = 1 }
+        }
         minSdk = 29
         withHostTest {}
     }
@@ -38,6 +40,8 @@ kotlin {
     @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
     wasmJs {
         browser()
+        // Compose UI tests on wasmJs need the Skiko runtime bundled by webpack (CMP-4906).
+        binaries.executable()
     }
 
     applyDefaultHierarchyTemplate()
@@ -45,10 +49,10 @@ kotlin {
         val commonMain by getting {
             dependencies {
                 // Compose runtime and ui types, and material3's SheetState, appear in the public API.
-                api(compose.runtime)
-                api(compose.ui)
-                api(compose.material3)
-                implementation(compose.foundation)
+                api(libs.compose.runtime)
+                api(libs.compose.ui)
+                api(libs.compose.material3)
+                implementation(libs.compose.foundation)
             }
         }
 
@@ -62,7 +66,7 @@ kotlin {
         val jvmTest by getting {
             dependencies {
                 implementation(libs.compose.ui.test)
-                implementation(compose.desktop.currentOs)
+                implementation(libs.compose.desktop)
             }
         }
     }

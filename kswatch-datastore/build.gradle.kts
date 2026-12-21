@@ -15,7 +15,9 @@ kotlin {
     jvmToolchain(11)
     android {
         namespace = "io.github.mihraiz.kswatch.datastore"
-        compileSdk = 37
+        compileSdk {
+            version = release(37) { minorApiLevel = 1 }
+        }
         minSdk = 29
     }
     jvm()
