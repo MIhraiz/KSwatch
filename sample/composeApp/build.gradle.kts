@@ -11,7 +11,9 @@ kotlin {
     jvmToolchain(11)
     android {
         namespace = "io.github.mihraiz.kswatch.sample"
-        compileSdk = 37
+        compileSdk {
+            version = release(37) { minorApiLevel = 1 }
+        }
         minSdk = 29
     }
     jvm()
@@ -44,11 +46,11 @@ kotlin {
             dependencies {
                 implementation(project(":kswatch"))
                 implementation(project(":kswatch-datastore"))
-                implementation(compose.runtime)
-                implementation(compose.foundation)
-                implementation(compose.material3)
-                implementation(compose.components.resources)
-                implementation(compose.components.uiToolingPreview)
+                implementation(libs.compose.runtime)
+                implementation(libs.compose.foundation)
+                implementation(libs.compose.material3)
+                implementation(libs.compose.components.resources)
+                implementation(libs.compose.ui.tooling.preview)
             }
         }
 
@@ -57,20 +59,20 @@ kotlin {
                 implementation(libs.androidx.activityCompose)
                 implementation(libs.androidx.coreSplashscreen)
                 implementation(libs.compose.uitooling)
-                implementation(compose.ui)
+                implementation(libs.compose.ui)
             }
         }
 
         val iosMain by getting {
             dependencies {
-                implementation(compose.ui)
+                implementation(libs.compose.ui)
             }
         }
 
         val jvmMain by getting {
             dependencies {
-                implementation(compose.desktop.currentOs)
-                implementation(compose.ui)
+                implementation(libs.compose.desktop)
+                implementation(libs.compose.ui)
             }
         }
     }
